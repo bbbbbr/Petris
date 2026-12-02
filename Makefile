@@ -93,6 +93,7 @@ SIZEDEFS += -Wl,--defsym=STACKSIZE=$(STACKSIZE)
 
 LDFLAGS  = -nostartfiles -nolibc -Wl,--gc-sections -Wl,--no-warn-rwx-segment -Wl,--orphan-handling=error -Wl,--print-memory-usage
 LDFLAGS += $(SIZEDEFS) -Wl,-T $(LDSCRIPT) $(LIBS)
+LDFLAGS +=  -Xlinker -Map=$(ROM).map 
 
 # Dependencies from headers (using output from -MMD -MP)
 DEPS = $(ALL_OBJS:%.o=%.d)
