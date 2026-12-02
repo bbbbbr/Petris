@@ -43,6 +43,7 @@
 #include "gfx.h"
 #include "gfx_print.h"
 
+#include "print_sticker.h"
 
 #include "magic_code.h"
 
@@ -194,6 +195,8 @@ int main() {
         UPDATE_KEYS();
         if (game_options.filter_diagonals == OPTION_FILTER_DIAGONALS_ON) gameplay_handle_input_diagonal_filtering();
         UPDATE_KEY_REPEAT((J_LEFT | J_RIGHT | J_DOWN));
+
+        if (KEYS_TICKED(GAMEPAD_BTN_LTRIG)) print_screen();
 
         switch (game_state) {
 

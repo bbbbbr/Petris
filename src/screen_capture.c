@@ -121,13 +121,3 @@ uint16_t * capture_screen(void) {
 
     return screen_cap_rgb555_buf;
 }
-
-
-// TODO: printing
-// - Split out to separate source file
-// - Confirmation message before printing (Yes/No)
-// - Handle and display error codes
-void print_screen(void) {
-    uint16_t * p_print_buf = capture_screen();
-    uint8_t status = bios_print15bpp(p_print_buf, 1); // TODO: What is the bool second param for?
-}
