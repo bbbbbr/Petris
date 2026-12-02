@@ -181,6 +181,9 @@ void disable_interrupt_irq0_vblank(void);
 void enable_interrupt_irq1_vblank(void);
 void disable_interrupt_irq1_vblank(void);
 
+void enable_interrupt_irq2_trigger(void);
+void disable_interrupt_irq2_trigger(void);
+
 void add_irq0(void (* handler)(void));
 void remove_irq0(void (* handler)(void));
 
@@ -191,10 +194,14 @@ void remove_vbl_all(void);
 void add_vbl_ended(void (* handler)(void));
 void remove_vbl_ended(void (* handler)(void));
 
+void add_irq2(void (* handler)(void));
+void remove_irq2(void (* handler)(void));
+
 
 void INTERRUPT SMALLFUNC isr_nmi_vblank(void);
 void INTERRUPT SMALLFUNC isr_irq0_vblank_hblank(void);
 void INTERRUPT SMALLFUNC isr_irq1_vblank(void);
+void INTERRUPT SMALLFUNC isr_irq2_trigger(void);
 
 void INTERRUPT SMALLFUNC isr_timer_itu1_imia(void);
 

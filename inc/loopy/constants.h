@@ -172,10 +172,18 @@
 #define CAPTURE_MODE_OUTPUT_15BPP  0x000
 #define CAPTURE_MODE_SCREENA_15BPP 0x100
 #define CAPTURE_MODE_SCREENA_8BPP  0x200
+#define CAPTURE_MODE_MASK          0x300
+#define CAPTURE_YLINE_MASK         0x00FF
 
-#define IRQ0_ENABLE      0x82 // why 2 bits is unknown
-#define IRQ0_VCMP_ENABLE 0x20
-#define NMI_ENABLE       0x04
+// For VDP.INTERRUPT_CTRL (formerly VDP.IRQ0_NMI_CTRL)
+#define IRQ0_ENABLE           0x82 // why 2 bits is unknown
+#define IRQ0_VCMP_ENABLE      0x20 // 0 = HBlank mode, 1 VBlank mode
+#define NMI_ENABLE            0x04
+#define NMI_ENABLE            0x04
+#define IRQ2_ENABLE           ((1u << 6) | (1u << 3) | (1u << 0))
+#define IRQ2_SRC_CAPTURE_DONE (0u << 4)
+#define IRQ2_SRC_ADC_DONE     (1u << 4)
+#define IRQ2_SRC_MASK         (1u << 4)
 
 #define SENSOR_INK         4
 #define SENSOR_PAPER_FRONT 2

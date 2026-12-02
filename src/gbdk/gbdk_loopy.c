@@ -75,6 +75,7 @@ void (* registered_irq0_handler)(void) = NULL;
 void (* registered_vbl_handler0)(void) = NULL;
 void (* registered_vbl_handler1)(void) = NULL;
 void (* registered_vbl_ended_handler)(void) = NULL;
+void (* registered_irq2_handler)(void) = NULL;
 
 #define VRAM_XFER_BUF_SZ    512u
 uint16_t vram_xfer_buf[VRAM_XFER_BUF_SZ];
@@ -273,6 +274,20 @@ void disable_interrupt_irq1_vblank(void) {
 }
 
 
+void enable_interrupt_irq2_trigger(void) {
+    // TODO: Seems to work with default irq2 settings, but would be better to know
+    // what the IRQ2 signal from the VDP looks like. Rising or Falling Edge? Active high or low?
+
+    VDP.IRQ0_NMI_CTRL |= IRQ2_ENABLE;
+    sys_setInterruptPriority(INT_PRIO_IRQ2, IRQ_PRIORITY_15_HIGHEST);
+}
+
+
+void disable_interrupt_irq2_trigger(void) {
+    VDP.IRQ0_NMI_CTRL &= ~IRQ2_ENABLE;
+}
+
+
 void add_irq0(void (* handler)(void)) {
     registered_irq0_handler = handler;
 }
@@ -327,6 +342,18 @@ void remove_vbl_ended(void (* handler)(void)) {
 }
 
 
+void add_irq2(void (* handler)(void)) {
+    registered_irq2_handler = handler;
+}
+
+
+void remove_irq2(void (* handler)(void)) {
+    if (registered_irq2_handler == handler) {
+        registered_irq2_handler = NULL;
+    }
+}
+
+
 // Vblank and HBlank Interrupt Source Comparison
 //
 // "++" Means trigger line/column is configurable
@@ -352,6 +379,7 @@ void INTERRUPT SMALLFUNC isr_irq0_vblank_hblank(void) {
 }
 
 
+// TODO: if space gets low, maybe make this a non-smallfunc
 void INTERRUPT SMALLFUNC isr_irq1_vblank(void) {
 
     #ifdef DEBUG_BACKDROP_VDP_AND_IDLE_STATUS
@@ -403,6 +431,11 @@ void INTERRUPT SMALLFUNC isr_timer_itu1_imia(void) {
     #endif
 
     if (registered_vbl_ended_handler) registered_vbl_ended_handler();
+}
+
+
+void INTERRUPT SMALLFUNC isr_irq2_trigger(void) {
+    if (registered_irq2_handler) registered_irq2_handler();
 }
 
 
