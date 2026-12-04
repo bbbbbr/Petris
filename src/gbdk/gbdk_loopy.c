@@ -543,6 +543,22 @@ void set_bkg_tiles(unsigned int x, unsigned int y, unsigned int width, unsigned 
 }
 
 
+void get_bkg_tiles(unsigned int x, unsigned int y, unsigned int width, unsigned int height, uint16_t *tiles) {
+
+          uint16_t * p_src      = _bg_tilemap_base_address + (y * DEVICE_SCREEN_BUFFER_WIDTH) + x;
+    const uint32_t   row_stride = DEVICE_SCREEN_BUFFER_WIDTH - width;
+
+    while (height--) {
+        // Note: The DMA version does not try to handle Right edge -> Left edge overflow wraparound.
+        //       Does not preserve row and lets it step down to next one (check prev version for ref).
+        WAIT_SAFE_VSYNC;
+        DMA1_U16_MEMCOPY_AND_WAIT_DONE(tiles, p_src, width);
+        tiles += width;
+        p_src += width + row_stride;
+    }
+}
+
+
 void set_bkg_based_tiles(unsigned int x, unsigned int y, unsigned int width, unsigned int height, const uint16_t *tiles, unsigned int base_tile) {
 
           uint16_t * p_dest     = _bg_tilemap_base_address + (y * DEVICE_SCREEN_BUFFER_WIDTH) + x;

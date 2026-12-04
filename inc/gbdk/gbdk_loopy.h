@@ -400,6 +400,30 @@ void set_bkg_4bpp_data(unsigned int start, unsigned int ntiles, const uint16_t *
 void set_bkg_tiles(unsigned int x, unsigned int y, unsigned int width, unsigned int height, const uint16_t *tiles);
 
 
+/** Copies a rectangular region of Background Tile Map entries into a buffer.
+
+    @param x      X Start position in Background Map tile coordinates
+    @param y      Y Start position in Background Map tile coordinates
+    @param w      Width of area to copy in tiles
+    @param h      Height of area to copy in tiles
+    @param tiles  Pointer to destination buffer for Tile Map data
+
+    @note In general **avoid reading from VRAM**
+          since that memory is not accessible at all times.
+          It is also not supported by GBDK on the NES platform.
+          See @ref best_practice_dont_read_vram "coding guidelines"
+          for more details.
+
+    Entries are copied into __tiles__ from the Background Tile Map starting at
+    __x__, __y__ reading across for __w__ tiles and down for __h__ tiles.
+
+    One u16 per tile.
+
+    The buffer pointed to by __tiles__ should be at least __x__ x __y__ bytes in size.
+*/
+void get_bkg_tiles(unsigned int x, unsigned int y, unsigned int width, unsigned int height, uint16_t *tiles);
+
+
 /** Sets a rectangular region of Background Tile Map.
     The offset value in __base_tile__ is added to
     the tile ID for each map entry.
