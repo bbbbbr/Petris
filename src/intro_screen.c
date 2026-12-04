@@ -39,6 +39,7 @@
 // #include "../res/pet_tiles.h"
 // #include "../res/font_tiles.h"
 
+#define CLOUDS_FROM_TOP_OF_SCREEN_OFFSET  16u
 
 #define LOGO_TILE_Y_START 4u
 
@@ -130,15 +131,25 @@ static void intro_clouds_init(void) {
     cloud_counter = 0;
 
     // Set up shared palette (from one of the images)
-    set_fade_target_4bpp_palette(PAL_ASSIGN_BM_0, 1, intro_clouds_light_out_palette);  // 1 Palette (actually 3 colors at present, but allow it to overrun to 16)
+    set_fade_target_4bpp_palette(PAL_ASSIGN_BM_2, 1, intro_clouds_light_out_palette);  // 1 Palette (actually 3 colors at present, but allow it to overrun to 16)
 
     // Load both sets of cloud bitmaps to the shared VRAM, one at top and other lower
+    // Their height is clipped to the height of their source bitmaps
     // Make the lighter clouds on BM2 so that they scroll over the darker ones
-    VDP.BM_SCROLLY[BM2_SCROLL_Y] = (uint16_t)-16u;
-    load_bitmap_4bpp(0, 0u, intro_clouds_light_out_PX_WIDTH, intro_clouds_light_out_PX_HEIGHT, intro_clouds_light_out);
+    uint16_t bm_y_start = 0u; // Start loading bitmaps at the top of the bitmap map
 
-    VDP.BM_SCROLLY[BM3_SCROLL_Y] = (uint16_t)(-16u + DEVICE_SCREEN_PX_HEIGHT);
-    load_bitmap_4bpp(0, DEVICE_SCREEN_PX_HEIGHT, intro_clouds_dark_out_PX_WIDTH, intro_clouds_dark_out_PX_HEIGHT, intro_clouds_dark_out);
+    VDP.BM_SCREENY[BM2] = CLOUDS_FROM_TOP_OF_SCREEN_OFFSET;
+    VDP.BM_HEIGHT[BM2]  = intro_clouds_light_out_PX_HEIGHT;
+    VDP.BM_SCROLLY[BM2] = bm_y_start;
+    load_bitmap_4bpp(0, bm_y_start, intro_clouds_light_out_PX_WIDTH, intro_clouds_light_out_PX_HEIGHT, intro_clouds_light_out);
+    bm_y_start += intro_clouds_light_out_PX_HEIGHT;
+
+    VDP.BM_SCREENY[BM3] = CLOUDS_FROM_TOP_OF_SCREEN_OFFSET;
+    VDP.BM_HEIGHT[BM3]  = intro_clouds_dark_out_PX_HEIGHT;
+    // BM 2 and 3 start at the same location, so load BM3's bitmap starting after BM2's
+    // and scroll down to move it into the 
+    VDP.BM_SCROLLY[BM3] = bm_y_start;
+    load_bitmap_4bpp(0, bm_y_start, intro_clouds_dark_out_PX_WIDTH, intro_clouds_dark_out_PX_HEIGHT, intro_clouds_dark_out);
 }
 
 
