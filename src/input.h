@@ -8,6 +8,7 @@
 
 #define J_NONE  0
 #define J_ANY  (J_UP | J_DOWN | J_LEFT | J_RIGHT | J_SELECT | J_START | J_A | J_B | J_LTRIG | J_RTRIG | J_X | J_Y)
+#define J_ALL  (J_ANY)
 #define J_DPAD (J_UP | J_DOWN | J_LEFT | J_RIGHT)
 #define J_DPAD (J_UP | J_DOWN | J_LEFT | J_RIGHT)
 
@@ -26,6 +27,7 @@
 #define ANY_KEY_PRESSED (keys)
 
 void waitpadticked_lowcpu(uint16_t button_mask);
+void waitpadup_lowcpu(uint16_t button_mask);
 uint16_t delay_frames_with_input_exit(uint16_t delay_in_frames, uint16_t button_mask);
 
 extern uint16_t keys;
