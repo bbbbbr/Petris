@@ -16,6 +16,11 @@
 #define BM_MODE_4BPP_HSPLIT 3
 #define BM_MODE_4BPP_SHARED 4
 
+#define BM0          0
+#define BM1          1
+#define BM2          2
+#define BM3          3
+
 #define BM0_SUBPALS  0
 #define BM1_SUBPALS  1
 #define BM2_SUBPALS  2
@@ -153,6 +158,14 @@
 
 #define LAYER_SCREEN_A 2
 #define LAYER_SCREEN_B 1
+#define BM01_SCREEN_A  (LAYER_SCREEN_A)
+#define BM01_SCREEN_B  (LAYER_SCREEN_B)
+#define BM23_SCREEN_A  (LAYER_SCREEN_A)
+#define BM23_SCREEN_B  (LAYER_SCREEN_B)
+#define OBJ0_SCREEN_A  (LAYER_SCREEN_A)
+#define OBJ0_SCREEN_B  (LAYER_SCREEN_B)
+#define OBJ1_SCREEN_A  (LAYER_SCREEN_A)
+#define OBJ1_SCREEN_B  (LAYER_SCREEN_B)
 
 #define BLEND_MATH_ADD  0x00
 #define BLEND_MATH_SUB  0x80
