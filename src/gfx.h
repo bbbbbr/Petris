@@ -22,9 +22,9 @@
 #define PAL_ASSIGN_OBJ_3  (PAL_11)
 
 #define PAL_ASSIGN_BM_0  (PAL_12)
-#define PAL_ASSIGN_BM_1  (PAL_12)
-#define PAL_ASSIGN_BM_2  (PAL_12)
-#define PAL_ASSIGN_BM_3  (PAL_12)
+#define PAL_ASSIGN_BM_1  (PAL_13)
+#define PAL_ASSIGN_BM_2  (PAL_13)
+#define PAL_ASSIGN_BM_3  (PAL_13)
 
 
 #define BG_PAL_0    0x00U
