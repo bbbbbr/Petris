@@ -43,6 +43,7 @@
 #include "gfx.h"
 #include "gfx_print.h"
 
+#include "print_sticker.h"
 
 #include "magic_code.h"
 
@@ -145,7 +146,7 @@ void init_gfx_hardware(void) {
     VDP.BG_SUBPAL[BG1_SUBPALS]    = BG_PAL_SETUP(PAL_ASSIGN_BG1_0, PAL_ASSIGN_BG1_1, PAL_ASSIGN_BG1_2, PAL_ASSIGN_BG1_3);
 
     VDP.SCREENPRIO      = BLEND_MATH_ADD | SCREEN_A_ENABLE | SCREEN_B_ENABLE | PRIORITY_BM_B | PRIORITY_BG0_A | PRIORITY_OBJ0_A;
-    VDP.LAYER_CTRL      = LAYER_SCREEN(LAYER_SCREEN_A, LAYER_SCREEN_B, LAYER_SCREEN_A, LAYER_SCREEN_A) | LAYER_ENABLE_BG0 | LAYER_ENABLE_BG1 | LAYER_ENABLE_OBJ0 | LAYER_ENABLE_BM2 | LAYER_ENABLE_BM3;
+    VDP.LAYER_CTRL      = LAYER_SCREEN(BM01_SCREEN_A, BM23_SCREEN_B, OBJ0_SCREEN_A, OBJ1_SCREEN_A) | LAYER_ENABLE_BG0 | LAYER_ENABLE_BG1 | LAYER_ENABLE_OBJ0 | LAYER_ENABLE_BM2 | LAYER_ENABLE_BM3;
 
     // Set up split between 8bpp and 4bpp tile patterns
     #define  RESERVE_8BPP_TILE_ROWS   0u  // Number of tile pattern rows to reserve for 8bpp tiles (8 per row)
@@ -197,7 +198,6 @@ int main() {
 
         switch (game_state) {
 
-
             case GAME_INTRO_INIT:
                 intro_screen_init();
                 //  MusicPlay(boss_fight_mod, boss_fight_mod_Data, GBT_LOOP_YES); // TODO
@@ -206,6 +206,7 @@ int main() {
 
             case GAME_INTRO:
                 intro_screen_handle();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 // Cleanup screen if changing state
                 if (game_state != GAME_INTRO) intro_screen_cleanup();
                 break;
@@ -218,17 +219,18 @@ int main() {
 
             case GAME_OPTIONS:
                 options_screen_handle();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 break;
 
             case GAME_READY_TO_START:
                 gameplay_init();
                 // MusicUpdateStatus();  // TODO
                 game_state = GAME_PLAYING;
-
                 break;
 
             case GAME_PLAYING:
                 gameplay_update();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 break;
 
             case GAME_ENDED:
@@ -246,6 +248,7 @@ int main() {
 
             case GAME_OVER_WAITEXIT:
                 gameplay_handle_gameover_screen_idle();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 break;
 
             case GAME_HIGHSCORES_INIT:
@@ -255,6 +258,7 @@ int main() {
 
             case GAME_HIGHSCORES:
                 highscores_screen_handle();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 break;
 
             case CREDITS_SCREEN_INIT:

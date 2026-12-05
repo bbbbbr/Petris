@@ -3,7 +3,7 @@
 
 # Normal use: "make clean && make"
 
-VERSION=0.8.5
+VERSION=0.8.6
 PROJECTNAME = petris
 
 # Memory sizes; should use K/M suffix or decimal integer
@@ -93,6 +93,7 @@ SIZEDEFS += -Wl,--defsym=STACKSIZE=$(STACKSIZE)
 
 LDFLAGS  = -nostartfiles -nolibc -Wl,--gc-sections -Wl,--no-warn-rwx-segment -Wl,--orphan-handling=error -Wl,--print-memory-usage
 LDFLAGS += $(SIZEDEFS) -Wl,-T $(LDSCRIPT) $(LIBS)
+LDFLAGS +=  -Xlinker -Map=$(ROM).map 
 
 # Dependencies from headers (using output from -MMD -MP)
 DEPS = $(ALL_OBJS:%.o=%.d)
@@ -159,6 +160,7 @@ assets:
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/font_8x16_out.png    -o $(RESDIR)/font_8x16_out.c -use_metafile
 	$(TOOLSDIR)/png2reducedrgb $(RES_ASSET_DIR)/intro_clouds_dark.png    -o $(RESDIR)/intro_clouds_dark_out.c -use_metafile
 	$(TOOLSDIR)/png2reducedrgb $(RES_ASSET_DIR)/intro_clouds_light.png   -o $(RESDIR)/intro_clouds_light_out.c -use_metafile
+	$(TOOLSDIR)/png2reducedrgb $(RES_ASSET_DIR)/popup_dialog.png         -o $(RESDIR)/popup_dialog.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_and_special_tiles.png -o $(RESDIR)/pet_and_special_tiles_out.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/font_8x8_nums_pet_colored.png -o $(RESDIR)/font_8x8_nums_pet_colored_out.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/game_board_border.png    -o $(RESDIR)/game_board_border_out.c -use_metafile

@@ -432,7 +432,7 @@ void options_screen_handle(void) {
     }
 
     // Go back to Intro Screen
-    else if (KEY_TICKED(J_Y)) {
+    else if (KEY_TICKED(J_X)) {
 
         options_screen_exit_cleanup();
         game_state = GAME_INTRO_INIT;

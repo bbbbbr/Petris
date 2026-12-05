@@ -22,6 +22,8 @@
 #include "gfx_print.h"
 #include "input.h"
 
+#include "print_sticker.h"
+
 #include "game_piece_data.h"
 #include "game_board.h"
 #include "game_board_gfx.h"
@@ -146,7 +148,7 @@ void stats_display(void) {
 
         stats_maxpet_draw();
         // Wait for a button press to continue
-        waitpadticked_lowcpu(J_START | J_A | J_B);
+        waitpadticked_lowcpu_with_printscreen(J_START | J_A | J_B);
     }
 
     // == Numeric Stats Readout ==

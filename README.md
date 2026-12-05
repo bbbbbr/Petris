@@ -46,9 +46,10 @@ A range of difficulty levels make it suitable for all players, from relaxing to 
 
 ##### Other Options and features
  * Visual hinting for drop location/etc can be turned on/off
+ * Saved settings and High Scores
+ * Print game screen to the loopy sticker ("seal") printer at almost any time
  * (TBD) Choose from multiple sound tracks
  * (TBD) High Contrast mode for small and non-backlit screens
- * (TBD) Saved settings and High Scores
 
 ##### Tools and Resources Used
 Documentation:

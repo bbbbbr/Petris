@@ -67,7 +67,7 @@
 #define J_LEFT   (GAMEPAD_BTN_LEFT)
 #define J_RIGHT  (GAMEPAD_BTN_RIGHT)
 
-#define J_SELECT (GAMEPAD_BTN_A)
+#define J_SELECT (GAMEPAD_BTN_B)
 #define J_START  (GAMEPAD_BTN_START)
 #define J_A      (GAMEPAD_BTN_D)
 #define J_B      (GAMEPAD_BTN_C)
@@ -181,6 +181,9 @@ void disable_interrupt_irq0_vblank(void);
 void enable_interrupt_irq1_vblank(void);
 void disable_interrupt_irq1_vblank(void);
 
+void enable_interrupt_irq2_trigger(void);
+void disable_interrupt_irq2_trigger(void);
+
 void add_irq0(void (* handler)(void));
 void remove_irq0(void (* handler)(void));
 
@@ -191,10 +194,14 @@ void remove_vbl_all(void);
 void add_vbl_ended(void (* handler)(void));
 void remove_vbl_ended(void (* handler)(void));
 
+void add_irq2(void (* handler)(void));
+void remove_irq2(void (* handler)(void));
+
 
 void INTERRUPT SMALLFUNC isr_nmi_vblank(void);
 void INTERRUPT SMALLFUNC isr_irq0_vblank_hblank(void);
 void INTERRUPT SMALLFUNC isr_irq1_vblank(void);
+void INTERRUPT SMALLFUNC isr_irq2_trigger(void);
 
 void INTERRUPT SMALLFUNC isr_timer_itu1_imia(void);
 
@@ -391,6 +398,30 @@ void set_bkg_4bpp_data(unsigned int start, unsigned int ntiles, const uint16_t *
     @see set_bkg_tilemap_base_address()
 */
 void set_bkg_tiles(unsigned int x, unsigned int y, unsigned int width, unsigned int height, const uint16_t *tiles);
+
+
+/** Copies a rectangular region of Background Tile Map entries into a buffer.
+
+    @param x      X Start position in Background Map tile coordinates
+    @param y      Y Start position in Background Map tile coordinates
+    @param w      Width of area to copy in tiles
+    @param h      Height of area to copy in tiles
+    @param tiles  Pointer to destination buffer for Tile Map data
+
+    @note In general **avoid reading from VRAM**
+          since that memory is not accessible at all times.
+          It is also not supported by GBDK on the NES platform.
+          See @ref best_practice_dont_read_vram "coding guidelines"
+          for more details.
+
+    Entries are copied into __tiles__ from the Background Tile Map starting at
+    __x__, __y__ reading across for __w__ tiles and down for __h__ tiles.
+
+    One u16 per tile.
+
+    The buffer pointed to by __tiles__ should be at least __x__ x __y__ bytes in size.
+*/
+void get_bkg_tiles(unsigned int x, unsigned int y, unsigned int width, unsigned int height, uint16_t *tiles);
 
 
 /** Sets a rectangular region of Background Tile Map.

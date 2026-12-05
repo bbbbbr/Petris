@@ -417,7 +417,7 @@ void highscores_screen_handle(void) {
             highscores_screen_switch_game_type(1);
         }
         // Go back to Intro Screen
-        else if (keys_ticked & (J_Y | J_START | J_A)) {
+        else if (keys_ticked & (J_START | J_X | J_B |J_A)) {
 
             highscores_screen_exit_cleanup();
             game_state = GAME_INTRO_INIT;

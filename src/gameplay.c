@@ -31,6 +31,8 @@
 #include "fade.h"
 #include "fade2pal.h"
 
+#include "print_sticker.h"
+
 #include "magic_code.h"
 
 #include "player_piece.h"
@@ -144,7 +146,7 @@ void gameplay_handle_gameover_screen(void) {
     */
 
     // Clear game over message after a button press
-    waitpadticked_lowcpu(J_START | J_A | J_B);
+    waitpadticked_lowcpu_with_printscreen(J_START | J_A | J_B);
     gameover_message_reset();
 
     // Reset visible sprites, then display stats

@@ -29,6 +29,28 @@
 #define FONT_8x16_TILE_ID_CHARS (FONT_8x16_BLANK_LEN)
 #define FONT_8x16_TILE_ID_START  (FONT_8x16_TILE_ID_CHARS + FONT_8x16_CHARS_LEN)
 
+#define DIGIT_CHAR_8x16_TOP(n)    (((n) + FONT_8x16_TILE_ID_START) * FONT_8x16_TILE_HEIGHT)
+#define ALPHA_CHAR_8x16_TOP(n)    (((n - 'A') + FONT_8x16_TILE_ID_CHARS) * FONT_8x16_TILE_HEIGHT)
+
+
+const uint16_t hex_chars_without_tiles_base[16] = {
+    DIGIT_CHAR_8x16_TOP(0),
+    DIGIT_CHAR_8x16_TOP(1),
+    DIGIT_CHAR_8x16_TOP(2),
+    DIGIT_CHAR_8x16_TOP(3),
+    DIGIT_CHAR_8x16_TOP(4),
+    DIGIT_CHAR_8x16_TOP(5),
+    DIGIT_CHAR_8x16_TOP(6),
+    DIGIT_CHAR_8x16_TOP(7),
+    DIGIT_CHAR_8x16_TOP(8),
+    DIGIT_CHAR_8x16_TOP(9),
+    ALPHA_CHAR_8x16_TOP('A'),
+    ALPHA_CHAR_8x16_TOP('B'),
+    ALPHA_CHAR_8x16_TOP('C'),
+    ALPHA_CHAR_8x16_TOP('D'),
+    ALPHA_CHAR_8x16_TOP('E'),
+    ALPHA_CHAR_8x16_TOP('F'),
+};
 
 uint16_t gfx_tiles_font_base_bg = 0;   // Uses VRAM absolute indexing
 uint8_t gfx_tiles_font_base_spr = 0;  // Uses VRAM OAM relative indexing
@@ -236,7 +258,7 @@ void print_num_u16(uint16_t x, uint16_t y, uint16_t num, uint16_t fixed_str_leng
     do {
         // decrement the counter first, so it finishes as pointing to the current digit in the array
         index--;
-        uint16_t chr  = (((num % 10) + FONT_8x16_TILE_ID_START) * FONT_8x16_TILE_HEIGHT) + gfx_tiles_font_base_bg; // * 2 is for two tiles per character
+        uint16_t chr  = (((num % 10) + FONT_8x16_TILE_ID_START) * FONT_8x16_TILE_HEIGHT) + gfx_tiles_font_base_bg;
         chr |= print_tile_attribs;           // Sets palette, screen, etc
 
         // Print top then bottom of character (2 tiles)
@@ -255,5 +277,27 @@ void print_num_u16(uint16_t x, uint16_t y, uint16_t num, uint16_t fixed_str_leng
 
     // Draw the digits on the background tilemap
     set_bkg_tiles(x, y, fixed_str_length, FONT_8x16_TILE_HEIGHT, // 1 tile high
+                  &str_digit_tiles[index]); // Start at first digit and go to end of digits (length depends on fixed_str_length)
+}
+
+
+// Render a font digit
+void print_hex_u16(uint16_t x, uint16_t y, uint16_t num) {
+
+    uint16_t index = STR_DIGIT_LEN_4;
+    do {
+        // Decrement the counter first, so it finishes as pointing to first digit in array (most significant nybble of the u16)
+        index--;
+        uint16_t chr  = hex_chars_without_tiles_base[num & 0x000Fu] + gfx_tiles_font_base_bg;
+        chr |= print_tile_attribs; // Sets palette, screen, etc
+
+        // Print top then bottom of character (2 tiles)
+        str_digit_tiles[index] = chr;
+        str_digit_tiles[index + STR_DIGIT_LEN_4] = ++chr;  // Wrap around to next tile row down for bottom of character
+        num >>= 4;
+    } while (index != 0);
+
+    // Draw the digits on the background tilemap
+    set_bkg_tiles(x, y, STR_DIGIT_LEN_4, FONT_8x16_TILE_HEIGHT, // 1 tile high
                   &str_digit_tiles[index]); // Start at first digit and go to end of digits (length depends on fixed_str_length)
 }
