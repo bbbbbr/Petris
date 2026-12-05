@@ -92,6 +92,8 @@ void irq2_video_line_capture_done_event_handler(void) {
 // The result is stored into screen_cap_rgb555_buf (a 256 x 224 x rgb555(u16) buffer)
 //
 // Returns pointer to rgb555 image buffer when capture is completed
+//
+// NOTE: On hardware if irq0 hblank is running (at least at current priority) the capture will never complete (on some emus it will stop irq0)
 uint16_t * capture_screen(void) {
 
     // Start capture on scanline 0 pointing to the start of the capture buffer
@@ -109,6 +111,13 @@ uint16_t * capture_screen(void) {
     VDP.TRIGGER |= TRIGGER_CAPTURE;
 
     while (capture_is_active) {
+        // This breaks out of the loop if the emulator hangs on capture, but
+        // there's not a capture failed signal wired up yet to indicate that.
+        //
+        // vsync();
+        // UPDATE_KEYS();
+        // if (KEYS_TICKED(J_ANY)) break;
+
         // Debug, print last captured line number
         // print_num_u16(0,0, (uint16_t)capture_cur_scanline, STR_DIGIT_LEN_3);
     }
