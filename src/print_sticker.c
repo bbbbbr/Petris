@@ -146,7 +146,7 @@ static void print_screen_init(void) {
     VDP.BM_SCREENY[BM0] = CONFIRM_Y * TILE_HEIGHT_8x8;
 
     // BM0 height is clipped to the height of the source bitmap and scrolled down to where it starts/is loaded
-    VDP.BM_HEIGHT[BM0]  = popup_dialog_PX_HEIGHT;
+    VDP.BM_HEIGHT[BM0]  = popup_dialog_PX_HEIGHT - 1u; // -1 because BM_HEIGHT actually works as END_Y, not height;
     VDP.BM_SCROLLY[BM0] = bm_y_start;
     load_bitmap_4bpp(0, bm_y_start, popup_dialog_PX_WIDTH, popup_dialog_PX_HEIGHT, popup_dialog);
     set_bkg_4bpp_palette(PAL_ASSIGN_BM_0, 1, popup_dialog_palette);  // 1 Palette (only 4 colors in palette, but allow it to overrun to 16)
