@@ -19,6 +19,8 @@
 #include "gfx.h"
 #include "input.h"
 
+#include "print_sticker.h"
+
 #include "gfx_print.h"
 #include "screen_capture.h"
 
@@ -170,15 +172,6 @@ static void print_screen_cleanup(void) {
 }
 
 
-// TODO: printing
-// - Block on credits screen, not yet resolved conflict on real hardware: IRQ0 DMA causes trigger capture to fail (maybe irq priority issue?)
-// - Final Print button trigger choice: B? -> Not the shoulder buttons, leave those for rotation
-// - Allow on:
-//   - Title
-//   - Highscores
-//   - Gameplay
-//   - End game Stats
-//   -  End game long pet
 void print_screen(void) {
 
     // Always capture the screen first, it's fast
@@ -197,4 +190,20 @@ void print_screen(void) {
     // Update input to prevent game from using confirm button press on return
     waitpadup_lowcpu(J_ALL);
     print_screen_cleanup();
+}
+
+
+void waitpadticked_lowcpu_with_printscreen(uint8_t button_mask) {
+
+    while (true) {
+
+        vsync(); // yield CPU
+        UPDATE_KEYS();
+        if (KEY_TICKED(button_mask)) break;
+        if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
+    };
+
+    // Prevent passing through any key ticked
+    // event that may have just happened
+    UPDATE_KEYS();
 }

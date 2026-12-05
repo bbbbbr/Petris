@@ -196,10 +196,7 @@ int main() {
         if (game_options.filter_diagonals == OPTION_FILTER_DIAGONALS_ON) gameplay_handle_input_diagonal_filtering();
         UPDATE_KEY_REPEAT((J_LEFT | J_RIGHT | J_DOWN));
 
-        if (KEYS_TICKED(GAMEPAD_BTN_LTRIG)) print_screen();
-
         switch (game_state) {
-
 
             case GAME_INTRO_INIT:
                 intro_screen_init();
@@ -209,6 +206,7 @@ int main() {
 
             case GAME_INTRO:
                 intro_screen_handle();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 // Cleanup screen if changing state
                 if (game_state != GAME_INTRO) intro_screen_cleanup();
                 break;
@@ -221,17 +219,18 @@ int main() {
 
             case GAME_OPTIONS:
                 options_screen_handle();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 break;
 
             case GAME_READY_TO_START:
                 gameplay_init();
                 // MusicUpdateStatus();  // TODO
                 game_state = GAME_PLAYING;
-
                 break;
 
             case GAME_PLAYING:
                 gameplay_update();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 break;
 
             case GAME_ENDED:
@@ -249,6 +248,7 @@ int main() {
 
             case GAME_OVER_WAITEXIT:
                 gameplay_handle_gameover_screen_idle();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 break;
 
             case GAME_HIGHSCORES_INIT:
@@ -258,6 +258,7 @@ int main() {
 
             case GAME_HIGHSCORES:
                 highscores_screen_handle();
+                if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
                 break;
 
             case CREDITS_SCREEN_INIT:

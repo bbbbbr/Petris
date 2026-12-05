@@ -67,7 +67,7 @@
 #define J_LEFT   (GAMEPAD_BTN_LEFT)
 #define J_RIGHT  (GAMEPAD_BTN_RIGHT)
 
-#define J_SELECT (GAMEPAD_BTN_A)
+#define J_SELECT (GAMEPAD_BTN_B)
 #define J_START  (GAMEPAD_BTN_START)
 #define J_A      (GAMEPAD_BTN_D)
 #define J_B      (GAMEPAD_BTN_C)
