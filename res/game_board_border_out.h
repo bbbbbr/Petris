@@ -15,7 +15,7 @@
 #define game_board_border_out_HEIGHT 160
 #define game_board_border_out_TILES_WIDTH 14
 #define game_board_border_out_TILES_HEIGHT 20
-#define game_board_border_out_TILE_COUNT 21
+#define game_board_border_out_TILE_COUNT 23
 #define game_board_border_out_PALETTE_COUNT 1
 #define game_board_border_out_COLORS_PER_PALETTE 16
 #define game_board_border_out_TOTAL_COLORS 16
@@ -30,6 +30,6 @@ extern const uint16_t game_board_border_out_map[280];
 BANKREF_EXTERN(game_board_border_out)
 
 extern const palette_color_t game_board_border_out_palettes[16];
-extern const uint16_t game_board_border_out_tiles[336];
+extern const uint16_t game_board_border_out_tiles[368];
 
 #endif
