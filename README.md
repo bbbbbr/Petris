@@ -8,8 +8,17 @@ Petris is a home-brew 2D puzzle game for the Casio Loopy console. It will run on
 
 https://github.com/user-attachments/assets/6481ac8c-ac21-4017-9a3e-2dc95b883dc3
 
-##### Project Status
+##### In-Game Controls
+- D-Pad Left/Right: Move piece left and right
+- D-Pad Down: Accelerate piece down
+- D-Pad Up: Hard drop piece
+- A Button: Open print screen to sticker menu
+- B Button: Show pet lengths
+- C/D Buttons: Rotate piece Left/Right
+- Left/Right Shoulder Buttons: Rotate piece Left/Right
+- Start: Pause
 
+##### Project Status
 This game is a work in progress, it is not yet done!
 - The current release is an early feature preview that is playable but lacks many features and polish (music, sound effects, more game board borders, etc).
 
