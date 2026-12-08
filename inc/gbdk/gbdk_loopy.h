@@ -13,6 +13,11 @@
 
 // Casio Loopy Specific
 
+#define IRQ_PRIORITY_LOWEST_OFF    0u
+#define IRQ_PRIORITY_12            12u
+#define IRQ_PRIORITY_13            13u
+#define IRQ_PRIORITY_14            14u
+#define IRQ_PRIORITY_15_HIGHEST    15u
 
 // hardware.h
 
