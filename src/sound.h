@@ -29,6 +29,11 @@ extern const unsigned char villainsofhiphop_mod[];
 // extern const unsigned char falling_asleep_mod[];
 
 
+extern struct soundstate_t soundState;
+extern const char *const musicTrackList[];
+extern void loopy_music_test_init(void);
+extern void loopy_music_test_play(void);
+
 
 extern uint8_t music_mute_frames;
 
