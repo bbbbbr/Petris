@@ -3,31 +3,9 @@
 #ifndef SFX_EDITOR_H
 #define SFX_EDITOR_H
 
+#include "sound.h"
 
 #define MIDRANGE(min, max) (((max - min) / 2) + min)
-
-#define LOOPY_MIDI_CMD_PROG_CHANGE 0xC0u
-#define LOOPY_MIDI_CMD_NOTE_ON     0x90u
-#define LOOPY_MIDI_CMD_PITCHBEND   0xE0u
-
-
-
-#define NOTE_MIN          0x24u
-#define NOTE_MAX          0x60u
-#define NOTE_DEFAULT      (MIDRANGE(NOTE_MIN,NOTE_MAX))
-#define VELOCITY_MIN      0x01u     
-#define VELOCITY_MAX      0x7Fu
-#define VELOCITY_DEFAULT  (MIDRANGE(VELOCITY_MIN,VELOCITY_MAX))
-#define PITCHBEND_MIN         0x00u     
-#define PITCHBEND_MAX         0x7Fu
-#define PITCHBEND_LSB_UNUSED  0x00u
-#define PITCHBEND_DEFAULT  (MIDRANGE(PITCHBEND_MIN,PITCHBEND_MAX))
-
-#define SFX_CHANNEL_COUNT 4u
-#define SFX_CH1 0u
-#define SFX_CH2 1u
-#define SFX_CH3 2u
-#define SFX_CH4 3u
 
 //
 // Instrument: 

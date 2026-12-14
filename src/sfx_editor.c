@@ -45,9 +45,8 @@
 #define SPR_OPTIONS_CURSOR 0 // Cursor is sprite "0"
 
 #define OPTION_MENU_Y_START 0u
-#define OPTION_MENU_X_START ((DEVICE_SCREEN_WIDTH - 26u) / 2)     // 16 is about max width of option name + text
-#define OPTION_CURSOR_X     ((OPTION_MENU_X_START * 8u) - 16u)    // x8 for Tile width, -16 for space between start of text and cursor sprite
-#define OPTION_CURSOR_X_ITEM_INDENT (OPTION_CURSOR_X + (8u * 3u))  // Inset cursor further for Start menu entry since it's inset
+#define OPTION_MENU_X_START (2u) // ((DEVICE_SCREEN_WIDTH - 28u) / 2)     // 16 is about max width of option name + text
+#define OPTION_CURSOR_X_OFS (-10u)
 
 #define CURSOR_UPDATE_MASK 0x03 // Only update cursor once every 8 frames
 #define CURSOR_BITSHIFT    3
@@ -68,23 +67,23 @@ enum option_menu_entries {
 
     OPTION_MENU_CH1_INSTRUMENT = 0,
     OPTION_MENU_CH1_NOTE,
+    OPTION_MENU_CH1_VELOCITY,
     OPTION_MENU_CH1_PITCHBEND,
-    // OPTION_MENU_CH1_VELOCITY,
 
     OPTION_MENU_CH2_INSTRUMENT,
     OPTION_MENU_CH2_NOTE,
+    OPTION_MENU_CH2_VELOCITY,
     OPTION_MENU_CH2_PITCHBEND,
-    // OPTION_MENU_CH2_VELOCITY,
 
     OPTION_MENU_CH3_INSTRUMENT,
     OPTION_MENU_CH3_NOTE,
+    OPTION_MENU_CH3_VELOCITY,
     OPTION_MENU_CH3_PITCHBEND,
-    // OPTION_MENU_CH3_VELOCITY,
 
     OPTION_MENU_CH4_INSTRUMENT,
     OPTION_MENU_CH4_NOTE,
+    OPTION_MENU_CH4_VELOCITY,
     OPTION_MENU_CH4_PITCHBEND,
-    // OPTION_MENU_CH4_VELOCITY,
 
     OPTION_MENU_RESET,
 
@@ -127,7 +126,7 @@ const char * ch_instrument_names[INST_COUNT + 1u] = {
     [0x60] = "TWINKLE ECHO ", [0x61] = "INSECT       ", [0x62] = "COMPUTER GAME", [0x63] = "SPACE        ",
     [0x64] = "STRINGS 2    ", [0x65] = "STRINGS 3    ", [0x66] = "CHOIR        ", [0x67] = "BRASS 1      ",
     [0x68] = "BRASS 2      ", [0x69] = "ENSEMBLE 1   ", [0x6A] = "ENSEMBLE 2   ", [0x6B] = "ENSEMBLE 3   ",
-    [0x6C] = "ENSEMBLE 4   ", [0x6D] = "ENSEMBLE 5   ", [INST_OFF] = "  --OFF--    "
+    [0x6C] = "ENSEMBLE 4   ", [0x6D] = "ENSEMBLE 5   ", [INST_OFF] = "--OFF--  "
     };
 
 
@@ -152,6 +151,7 @@ static const char *const sfxTrackList[] = {
 
 typedef struct opt_item {
 
+    uint16_t       menu_x;      // X position of option menu entry
     uint16_t       menu_y;      // Y position of option menu entry
     int            color;       // Color used for label
     const char *   label;       // Option name
@@ -163,47 +163,33 @@ typedef struct opt_item {
 
 } option_item;
 
-#define MENU_Y(n) (OPTION_MENU_Y_START + n)
+#define MENU_Y(n) (OPTION_MENU_Y_START + (n))
+#define MENU_X(n) (OPTION_MENU_X_START + (n))
 
 
 // See above for meaning of each element
 static const option_item options[] = {
-        { MENU_Y( 0), C_GREY, "* CH1 INST: ", ARRAY_MIN(),   ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH1].instrument},
-        { MENU_Y( 2), C_GREY, "      NOTE: ", NOTE_MIN,      NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH1].note},
-        { MENU_Y( 4), C_GREY, " PITCHBEND: ", PITCHBEND_MIN, PITCHBEND_MAX,                  IS_NUMERIC_VAL,      &sfx[SFX_CH1].pitchbend},
+        { MENU_X( 0), MENU_Y( 0), C_GREY, " > CH1 INST:  ", ARRAY_MIN(),   ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH1].instrument},
+        { MENU_X( 3), MENU_Y( 2), C_GREY, "NOTE:",          NOTE_MIN,      NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH1].note},
+        { MENU_X(13), MENU_Y( 2), C_GREY, "VEL:",           VELOCITY_MIN, VELOCITY_MAX,                    IS_NUMERIC_VAL,      &sfx[SFX_CH1].velocity},
+        { MENU_X(22), MENU_Y( 2), C_GREY, "BEND:",          PITCHBEND_MIN, PITCHBEND_MAX,                  IS_NUMERIC_VAL,      &sfx[SFX_CH1].pitchbend},
 
-        { MENU_Y( 6), C_GREY, "* CH2 INST: ", ARRAY_MIN(),   ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH2].instrument},
-        { MENU_Y( 8), C_GREY, "      NOTE: ", NOTE_MIN,      NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH2].note},
-        { MENU_Y(10), C_GREY, " PITCHBEND: ", PITCHBEND_MIN, PITCHBEND_MAX,                  IS_NUMERIC_VAL,      &sfx[SFX_CH2].pitchbend},
+        { MENU_X( 0), MENU_Y( 6), C_GREY, " > CH2 INST: ", ARRAY_MIN(),   ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH2].instrument},
+        { MENU_X( 3), MENU_Y( 8), C_GREY, "NOTE:",          NOTE_MIN,      NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH2].note},
+        { MENU_X(13), MENU_Y( 8), C_GREY, "VEL:",           VELOCITY_MIN, VELOCITY_MAX,                    IS_NUMERIC_VAL,      &sfx[SFX_CH2].velocity},
+        { MENU_X(22), MENU_Y( 8), C_GREY, "BEND:",          PITCHBEND_MIN, PITCHBEND_MAX,                  IS_NUMERIC_VAL,      &sfx[SFX_CH2].pitchbend},
 
-        { MENU_Y(12), C_GREY, "* CH3 INST: ", ARRAY_MIN(),   ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH3].instrument},
-        { MENU_Y(14), C_GREY, "      NOTE: ", NOTE_MIN,      NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH3].note},
-        { MENU_Y(16), C_GREY, " PITCHBEND: ", PITCHBEND_MIN, PITCHBEND_MAX,                  IS_NUMERIC_VAL,      &sfx[SFX_CH3].pitchbend},
+        { MENU_X( 0), MENU_Y(12), C_GREY, " > CH3 INST: ", ARRAY_MIN(),   ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH3].instrument},
+        { MENU_X( 3), MENU_Y(14), C_GREY, "NOTE:",          NOTE_MIN,      NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH3].note},
+        { MENU_X(13), MENU_Y(14), C_GREY, "VEL:",           VELOCITY_MIN, VELOCITY_MAX,                    IS_NUMERIC_VAL,      &sfx[SFX_CH3].velocity},
+        { MENU_X(22), MENU_Y(14), C_GREY, "BEND:",          PITCHBEND_MIN, PITCHBEND_MAX,                  IS_NUMERIC_VAL,      &sfx[SFX_CH3].pitchbend},
 
-        { MENU_Y(18), C_GREY, "* CH4 INST: ", ARRAY_MIN(),   ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH4].instrument},
-        { MENU_Y(20), C_GREY, "      NOTE: ", NOTE_MIN,      NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH4].note},
-        { MENU_Y(22), C_GREY, " PITCHBEND: ", PITCHBEND_MIN, PITCHBEND_MAX,                  IS_NUMERIC_VAL,      &sfx[SFX_CH4].pitchbend},
+        { MENU_X( 0), MENU_Y(18), C_GREY, " > CH4 INST: ", ARRAY_MIN(),   ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH4].instrument},
+        { MENU_X( 3), MENU_Y(20), C_GREY, "NOTE:",          NOTE_MIN,      NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH4].note},
+        { MENU_X(13), MENU_Y(20), C_GREY, "VEL:",           VELOCITY_MIN, VELOCITY_MAX,                    IS_NUMERIC_VAL,      &sfx[SFX_CH4].velocity},
+        { MENU_X(22), MENU_Y(20), C_GREY, "BEND:",          PITCHBEND_MIN, PITCHBEND_MAX,                  IS_NUMERIC_VAL,      &sfx[SFX_CH4].pitchbend},
 
-    
-        { MENU_Y(24), C_GREY, "    (RESET) ", OPT_NO_SETTINGS, OPT_NO_SETTINGS,             NULL,                &sfx[SFX_CH4].velocity},
-
-        // { MENU_Y( 0), C_GREY, "CH1 INST: ", ARRAY_MIN(),  ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH1].instrument},
-        // { MENU_Y( 2), C_GREY, "    NOTE: ", NOTE_MIN,     NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH1].note},
-        // { MENU_Y( 4), C_GREY, "   VELOC: ", VELOCITY_MIN, VELOCITY_MAX,                   IS_NUMERIC_VAL,      &sfx[SFX_CH1].velocity},
-
-        // { MENU_Y( 6), C_GREY, "CH2 INST: ", ARRAY_MIN(),  ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH2].instrument},
-        // { MENU_Y( 8), C_GREY, "    NOTE: ", NOTE_MIN,     NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH2].note},
-        // { MENU_Y(10), C_GREY, "   VELOC: ", VELOCITY_MIN, VELOCITY_MAX,                   IS_NUMERIC_VAL,      &sfx[SFX_CH2].velocity},
-
-        // { MENU_Y(12), C_GREY, "CH3 INST: ", ARRAY_MIN(),  ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH3].instrument},
-        // { MENU_Y(14), C_GREY, "    NOTE: ", NOTE_MIN,     NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH3].note},
-        // { MENU_Y(16), C_GREY, "   VELOC: ", VELOCITY_MIN, VELOCITY_MAX,                   IS_NUMERIC_VAL,      &sfx[SFX_CH3].velocity},
-
-        // { MENU_Y(18), C_GREY, "CH4 INST: ", ARRAY_MIN(),  ARRAY_MAX(ch_instrument_names), ch_instrument_names, &sfx[SFX_CH4].instrument},
-        // { MENU_Y(20), C_GREY, "    NOTE: ", NOTE_MIN,     NOTE_MAX,                       IS_NUMERIC_VAL,      &sfx[SFX_CH4].note},
-        // { MENU_Y(22), C_GREY, "   VELOC: ", VELOCITY_MIN, VELOCITY_MAX,                   IS_NUMERIC_VAL,      &sfx[SFX_CH4].velocity},
-        
-        // { MENU_Y(24), C_GREY, "   RESET: ", OPT_NO_SETTINGS, OPT_NO_SETTINGS,             NULL,                &sfx[SFX_CH4].velocity},
+        { MENU_X(2), MENU_Y(24), C_GREY, "    (RESET) ", OPT_NO_SETTINGS, OPT_NO_SETTINGS,             NULL,                &sfx[SFX_CH4].velocity},
     };
 
 
@@ -232,7 +218,7 @@ static void compile_sfx_to_loopy_midi(void) {
     for (uint8_t ch = SFX_CH1; ch <= SFX_CH4; ch++) {
 
         if (sfx[ch].instrument != INST_OFF) {
-            sfx_midi.data[pack_idx++] = LOOPY_MIDI_CMD_PROG_CHANGE | ch; // = CMD | Channel
+            sfx_midi.data[pack_idx++] = LOOPY_MIDI_CMD_INSTRUMENT | ch; // = CMD | Channel
             sfx_midi.data[pack_idx++] = sfx[ch].instrument;
 
             sfx_midi.data[pack_idx++] = LOOPY_MIDI_CMD_NOTE_ON | ch; // = CMD | Channel
@@ -337,7 +323,7 @@ static void sfx_editor_setting_draw(int8_t option_id) {
 
     // Print option Title
     // (they have trailing spaces)
-    PRINTXY(OPTION_MENU_X_START,
+    PRINTXY(p_opt->menu_x,
             p_opt->menu_y,
             p_opt->label, 0);
 
@@ -356,10 +342,10 @@ static void sfx_editor_setting_draw(int8_t option_id) {
             case OPTION_MENU_CH2_PITCHBEND:
             case OPTION_MENU_CH3_PITCHBEND:
             case OPTION_MENU_CH4_PITCHBEND:
-                if (*(p_opt->p_curval) == PITCHBEND_OFF) PRINT("OFF", 0);                    
+                if (*(p_opt->p_curval) == PITCHBEND_OFF) PRINT("OFF", 0);
                 else                                     PRINT_HEX_U8( *(p_opt->p_curval) ); PRINT(" ", 0);
                 break;
-            default: 
+            default:
                 // Always print hex value
                 PRINT_HEX_U8( *(p_opt->p_curval) );
                 break;
@@ -437,10 +423,10 @@ static void sfx_editor_cursor_animate(void) {
     if ((sys_time & CURSOR_UPDATE_MASK) == CURSOR_UPDATE_MASK) {
         // Animate the cursor with a mild bounce
         // Indent if it's one of the fixed/control menu items
-        uint8_t cursor_x = OPTION_CURSOR_X;
+        uint8_t cursor_x = (options[options_menu_index].menu_x * TILE_WIDTH_8x8) + OPTION_CURSOR_X_OFS;
         move_sprite(SPR_OPTIONS_CURSOR,
                     cursor_x,
-                    (((options[options_menu_index].menu_y) * 8) + 4)  // + 2 is sprite vs bg offset
+                    (((options[options_menu_index].menu_y) * TILE_WIDTH_8x8) + 4)  // + 2 is sprite vs bg offset
                     + spr_cursor_offset[(sys_time & CURSOR_LUT_MASK) >> CURSOR_BITSHIFT] - 2);
     }
 }
@@ -497,7 +483,7 @@ void sfx_editor_handle(void) {
             PRINT(" ",0);
             PRINT_HEX_U8(sfx_midi.midi_data_len);
             PRINT(" ",0);
-            
+
             for (uint8_t c = 0; c < 13; c++) {
                 // PRINT(" ",0);
                 PRINT_HEX_U8(sfx_midi.data[c]);
