@@ -47,6 +47,8 @@
 
 #include "magic_code.h"
 
+#include "sfx_editor.h"
+
 
 void init (void);
 void init_interrupts(void);
@@ -183,8 +185,7 @@ int main() {
 
     init();
 
-    loopy_music_test_init();
-    // loopy_music_test_play();
+    music_bios_driver_init();
 
     magic_code_reset();
 
@@ -202,7 +203,8 @@ int main() {
         if (game_options.filter_diagonals == OPTION_FILTER_DIAGONALS_ON) gameplay_handle_input_diagonal_filtering();
         UPDATE_KEY_REPEAT((J_LEFT | J_RIGHT | J_DOWN));
 
-        if (KEYS_TICKED(J_LEFT)) loopy_music_test_play();
+        // if (KEYS_TICKED(GAMEPAD_BTN_A)) loopy_music_test_play();
+        // if (KEYS_TICKED(GAMEPAD_BTN_A)) loopy_sfx_test_play();
 
         switch (game_state) {
 
@@ -215,6 +217,11 @@ int main() {
             case GAME_INTRO:
                 intro_screen_handle();
                 if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
+                // TODO: DEBUG: Open SFX Editor with L + R shoulder buttons
+                else if (KEYS_TICKED(J_ANY) == (J_LTRIG | J_RTRIG)) {
+                    intro_screen_cleanup();
+                    game_state = SFX_EDITOR_INIT;
+                }
                 // Cleanup screen if changing state
                 if (game_state != GAME_INTRO) intro_screen_cleanup();
                 break;
@@ -276,6 +283,16 @@ int main() {
 
             case CREDITS_SCREEN:
                 credits_screen_handle();
+                break;
+ 
+
+            case SFX_EDITOR_INIT:
+                sfx_editor_init();
+                game_state = SFX_EDITOR;
+                break;
+
+            case SFX_EDITOR:
+                sfx_editor_handle();
                 break;
         }
     }
