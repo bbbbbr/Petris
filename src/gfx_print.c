@@ -281,8 +281,8 @@ void print_num_u16(uint16_t x, uint16_t y, uint16_t num, uint16_t fixed_str_leng
 }
 
 
-// Render a font digit
-void print_hex_u16(uint16_t x, uint16_t y, uint16_t num) {
+// Render a u16 to tilemap
+void print_hex_u16_to_tilemap(uint16_t num) {
 
     uint16_t index = STR_DIGIT_LEN_4;
     do {
@@ -298,6 +298,29 @@ void print_hex_u16(uint16_t x, uint16_t y, uint16_t num) {
     } while (index != 0);
 
     // Draw the digits on the background tilemap
-    set_bkg_tiles(x, y, STR_DIGIT_LEN_4, FONT_8x16_TILE_HEIGHT, // 1 tile high
+    set_bkg_tiles(print_x, print_y, STR_DIGIT_LEN_4, FONT_8x16_TILE_HEIGHT, // 1 tile high
                   &str_digit_tiles[index]); // Start at first digit and go to end of digits (length depends on fixed_str_length)
+    print_x += STR_DIGIT_LEN_4;
+}
+
+// Render a u8 to tilemap
+void print_hex_u8_to_tilemap(uint8_t num) {
+
+    uint16_t index = STR_DIGIT_LEN_2;
+    do {
+        // Decrement the counter first, so it finishes as pointing to first digit in array (most significant nybble of the u16)
+        index--;
+        uint16_t chr  = hex_chars_without_tiles_base[num & 0x0Fu] + gfx_tiles_font_base_bg;
+        chr |= print_tile_attribs; // Sets palette, screen, etc
+
+        // Print top then bottom of character (2 tiles)
+        str_digit_tiles[index] = chr;
+        str_digit_tiles[index + STR_DIGIT_LEN_2] = ++chr;  // Wrap around to next tile row down for bottom of character
+        num >>= 4;
+    } while (index != 0);
+
+    // Draw the digits on the background tilemap
+    set_bkg_tiles(print_x, print_y, STR_DIGIT_LEN_2, FONT_8x16_TILE_HEIGHT, // 1 tile high
+                  &str_digit_tiles[index]); // Start at first digit and go to end of digits (length depends on fixed_str_length)
+    print_x += STR_DIGIT_LEN_2;
 }
