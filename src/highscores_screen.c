@@ -331,7 +331,8 @@ static void initials_entry_mode_handle(void) {
 
                       // Commit the entry and exit edit mode
         case J_START: entry_complete = true;
-                     break;
+                      PLAY_SOUND_SCORE_ENTER_CHANGE;
+                      break;
 
     }
 
