@@ -25,7 +25,7 @@
 
 #include "sound.h"
 // #include "gbt_player.h"
-// #include "audio_common.h"
+#include "audio_common.h"
 
 #include "common.h"
 #include "fade.h"
@@ -175,11 +175,11 @@ static void option_draw_all_menu_items(void) {
 // Update which option is currenrlt selected
 static void options_screen_cursor_update(int8_t dir) {
 
-/*
+
     // Play a sound when moving the cursor
     if (dir != 0)
-        PLAY_SOUND_OPTION_CURSOR_MOVE;  // TODO
-*/
+        PLAY_SOUND_OPTION_CURSOR_MOVE;
+
     // Update menu selection
     options_menu_index += dir;
 
@@ -216,11 +216,11 @@ static void options_screen_setting_update(int8_t dir) {
                 *(p_opt->p_curval) = p_opt->opt_entries - 1; // zero indexed array
         } else {
             // Only play a sound if the cursor moved and wasn't clamped to min/max
-            /*
+            
             if (dir != 0) {
-                PLAY_SOUND_OPTION_CURSOR_MOVE;  // TODO
+                PLAY_SOUND_OPTION_VALUE_CHANGE;
             }
-            */
+
         }
 
 

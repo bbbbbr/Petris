@@ -1,6 +1,7 @@
 #include <stdarg.h>
 
 #include "sound.h"
+#include "audio_common.h"
 
 // #include "gbt_player.h"
 // #include "options.h"
@@ -148,6 +149,12 @@ void loopy_sfx_test_play(void) {
     bios_playSfx(&soundState, 0x80, 0, &sfxTrackList);
 }
 
+void loopy_play_sfx(uint8_t sfx_track) {
+    // bios call may crash if passed invalid data (midi segment length probably)
+    if (sfx_track < loopy_game_sfx_sz) {
+        bios_playSfx(&soundState, 0x80, sfx_track, &loopy_game_sfx_tracklist);
+    }
+}
 
 
 

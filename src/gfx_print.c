@@ -14,7 +14,7 @@
 #include <gbdk/platform.h>
 
 #include "input.h"
-// #include "audio_common.h"  // TODO
+#include "audio_common.h"
 #include "fade.h"
 #include "gfx.h"
 #include "gfx_print.h"
@@ -227,7 +227,7 @@ void print_to_tilemap(const char * txt, uint16_t delay_time) {
             UPDATE_KEYS();
             // Skip delay if buttons pressed
             if (!KEY_PRESSED(J_B | J_A)) {
-                // PLAY_SOUND_PRINT_CHAR;
+                PLAY_SOUND_PRINT_CHAR;
                 delay(delay_time);
             }
         }

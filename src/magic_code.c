@@ -37,16 +37,19 @@ void magic_code_update(void) {
 
         // Check to see if the next button press in the sequence
         // happened during the current frame
-        if ( KEY_TICKED( magic_code_seq[ magic_code_state ] ) ) {
-            magic_code_state++;
+        if (KEY_TICKED(J_ANY)) {
+            if ( KEY_TICKED( magic_code_seq[ magic_code_state ] ) ) {
+                magic_code_state++;
 
-            // If the end of the sequence has been reached
-            // then set the code as activated and play a sound
-            if (magic_code_state == ARRAY_LEN(magic_code_seq)) {
+                // If the end of the sequence has been reached
+                // then set the code as activated and play a sound
+                if (magic_code_state == ARRAY_LEN(magic_code_seq)) {
 
-                magic_code_state = MAGIC_CODE_STATE_ACTIVATED;
-                // PLAY_SOUND_CODE_ACTIVATED;  // TODO
+                    magic_code_state = MAGIC_CODE_STATE_ACTIVATED;
+                    PLAY_SOUND_CODE_ACTIVATED;
+                }
             }
+            else magic_code_reset();
         }
     }
 }
