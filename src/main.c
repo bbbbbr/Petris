@@ -47,6 +47,9 @@
 
 #include "magic_code.h"
 
+#include "sfx_editor.h"
+#include "sound_test.h"
+
 
 void init (void);
 void init_interrupts(void);
@@ -183,8 +186,7 @@ int main() {
 
     init();
 
-    loopy_music_test_init();
-    // loopy_music_test_play();
+    music_bios_driver_init();
 
     magic_code_reset();
 
@@ -194,6 +196,7 @@ int main() {
         intro_splash();
     #endif
 
+    static uint8_t sfx_track = 0u;
     while(1) {
         vsync();
 
@@ -202,7 +205,7 @@ int main() {
         if (game_options.filter_diagonals == OPTION_FILTER_DIAGONALS_ON) gameplay_handle_input_diagonal_filtering();
         UPDATE_KEY_REPEAT((J_LEFT | J_RIGHT | J_DOWN));
 
-        if (KEYS_TICKED(J_LEFT)) loopy_music_test_play();
+        // if (KEYS_TICKED(GAMEPAD_BTN_A)) loopy_music_test_play();
 
         switch (game_state) {
 
@@ -215,6 +218,9 @@ int main() {
             case GAME_INTRO:
                 intro_screen_handle();
                 if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
+                else if (KEY_TICKED(J_LEFT) && KEY_PRESSED(J_LTRIG))  game_state = SFX_EDITOR_INIT;
+                else if (KEY_TICKED(J_RIGHT) && KEY_PRESSED(J_LTRIG)) game_state = SOUND_TEST_INIT;
+
                 // Cleanup screen if changing state
                 if (game_state != GAME_INTRO) intro_screen_cleanup();
                 break;
@@ -276,6 +282,25 @@ int main() {
 
             case CREDITS_SCREEN:
                 credits_screen_handle();
+                break;
+ 
+            // Debug and development screens
+            case SFX_EDITOR_INIT:
+                sfx_editor_init();
+                game_state = SFX_EDITOR;
+                break;
+
+            case SFX_EDITOR:
+                sfx_editor_handle();
+                break;
+
+            case SOUND_TEST_INIT:
+                sound_test_init();
+                game_state = SOUND_TEST;
+                break;
+
+            case SOUND_TEST:
+                sound_test_handle();
                 break;
         }
     }

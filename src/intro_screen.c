@@ -20,6 +20,7 @@
 #include "gfx_print.h"
 #include "common.h"
 #include "sound.h"
+#include "audio_common.h"
 #include "input.h"
 #include "fade.h"
 
@@ -309,12 +310,15 @@ void intro_screen_handle(void) {  // TODO: Some kind of animated roll in of logo
 
     // Check for switching active menu item (and reset previous if needed)
     if (KEY_TICKED(J_UP)) {
+        PLAY_SOUND_OPTION_CURSOR_MOVE;
         if (intro_menu_id_active > INTRO_MENU_ID_MIN) intro_menu_id_active--;
     }
     else if (KEY_TICKED(J_DOWN)) {
+        PLAY_SOUND_OPTION_CURSOR_MOVE;
         if (intro_menu_id_active < INTRO_MENU_ID_MAX) intro_menu_id_active++;
     }
-    else if (KEY_TICKED(J_START | J_A)) {
+    else if (KEY_TICKED(J_START)) {
+    // else if (KEY_TICKED(J_START | J_A)) {
         // If a menu item was selected, change to the associated game state
         game_state = menu_next_game_state[intro_menu_id_active];
     }
