@@ -10,11 +10,6 @@
 // #define USE_BIOS_VSYNC
 
 
-#define IRQ_PRIORITY_LOWEST_OFF    0u
-#define IRQ_PRIORITY_13            13u
-#define IRQ_PRIORITY_14            14u
-#define IRQ_PRIORITY_15_HIGHEST    15u
-
 #define VERT_SCANLINE_VBLANK_FIRST -39       // First VBlank Scanline (-39 -> 0 -> 224)
 #define HORIZ_PIXEL_HBLANK_FIRST   -84       // First HBlank Pixel    (-84 -> 0 -> 257)
 
@@ -203,7 +198,7 @@ void enable_interrupt_itu1_timer(void) {
     sys_setInterruptPriority(INT_PRIO_ITU1, IRQ_PRIORITY_14);
     // Set Global interrupt priority mask level to be 1 below the level configured above
     // (also set by VBlank and HBlank timers, so kind of redundant)
-    sys_setInterruptMask(IRQ_PRIORITY_13);  // TODO: Centralize interrupt priority mask to a single init function gbdk_init()
+    sys_setInterruptMask(IRQ_PRIORITY_12);  // TODO: Centralize interrupt priority mask to a single init function gbdk_init()
 
     // Timer gets started in vblank
     // Enable interrupt on IMFA (meaning GRA match)
@@ -235,7 +230,7 @@ void enable_interrupt_irq0_vblank(void) {
     VDP.IRQ0_NMI_CTRL |= (IRQ0_ENABLE | IRQ0_VCMP_ENABLE);
     sys_setInterruptPriority(INT_PRIO_IRQ0, IRQ_PRIORITY_15_HIGHEST);
     // Set Global interrupt priority mask level to be 1 below the level configured above
-    sys_setInterruptMask(IRQ_PRIORITY_13);  // TODO: Centralize interrupt priority mask to a single init function
+    sys_setInterruptMask(IRQ_PRIORITY_12);  // TODO: Centralize interrupt priority mask to a single init function
 }
 
 void enable_interrupt_irq0_hblank(void) {
@@ -246,7 +241,7 @@ void enable_interrupt_irq0_hblank(void) {
     VDP.IRQ0_NMI_CTRL |= IRQ0_ENABLE;
     sys_setInterruptPriority(INT_PRIO_IRQ0, IRQ_PRIORITY_15_HIGHEST);
     // Set Global interrupt priority mask level to be 1 below the level configured above
-    sys_setInterruptMask(IRQ_PRIORITY_13);  // TODO: Centralize interrupt priority mask to a single init function
+    sys_setInterruptMask(IRQ_PRIORITY_12);  // TODO: Centralize interrupt priority mask to a single init function
 }
 
 
@@ -265,7 +260,7 @@ void enable_interrupt_irq1_vblank(void) {
 
     sys_setInterruptPriority(INT_PRIO_IRQ1, IRQ_PRIORITY_15_HIGHEST);
     // Set Global interrupt priority mask level to be 1 below the level configured above
-    sys_setInterruptMask(IRQ_PRIORITY_13);  // TODO: Centralize interrupt priority mask to a single init function
+    sys_setInterruptMask(IRQ_PRIORITY_12);  // TODO: Centralize interrupt priority mask to a single init function
 }
 
 

@@ -23,6 +23,9 @@
 #include "common.h"
 #include "fade.h"
 
+#include "sound.h"
+#include "audio_common.h"
+
 #include "options.h"
 #include "options_screen.h"
 #include "highscores.h"
@@ -305,6 +308,7 @@ static void initials_entry_mode_handle(void) {
                       // Cursor Left
         case J_B:
         case J_LEFT:  if (enter_initials_index > SCORES_INITIALS_MIN) enter_initials_index--;
+                      PLAY_SOUND_SCORE_ENTER_MOVE;
                       break;
 
                       // Cursor Right
@@ -312,29 +316,24 @@ static void initials_entry_mode_handle(void) {
         case J_A:     if (enter_initials_index == SCORES_INITIALS_MAX) { entry_complete = true; break; }
                       // Otherwise fall through to changing active letter
         case J_RIGHT: if (enter_initials_index < SCORES_INITIALS_MAX) enter_initials_index++;
+                      PLAY_SOUND_SCORE_ENTER_MOVE;
                       break;
 
                       // Rotate character toward A
         case J_DOWN:  if (enter_initials_str[enter_initials_index] > 'A') enter_initials_str[enter_initials_index]--;
+                      PLAY_SOUND_SCORE_ENTER_CHANGE;
                       break;
 
                       // Rotate character toward Z
         case J_UP:    if (enter_initials_str[enter_initials_index] < 'Z') enter_initials_str[enter_initials_index]++;
+                      PLAY_SOUND_SCORE_ENTER_CHANGE;
                       break;
 
                       // Commit the entry and exit edit mode
         case J_START: entry_complete = true;
-                     break;
+                      PLAY_SOUND_SCORE_ENTER_CHANGE;
+                      break;
 
-    }
-
-    if (entry_complete) {
-        // Exit initials entry mode
-        enter_initials_mode_is_active = false;
-        // Write updated score records to SRAM
-        cartsave_save_highscores();
-        // Hide the highlight sprite
-        hide_sprites_range(spr_id_enter_initials_highlight, spr_id_enter_initials_highlight + 1u);
     }
 
     if (redraw) {
@@ -352,6 +351,15 @@ static void initials_entry_mode_handle(void) {
         uint8_t sine_offset = spr_new_record_offset[(sys_time & NEW_RECORD_LUT_MASK) >> NEW_RECORD_BITSHIFT] - 2;
         move_sprite_y(spr_id_enter_initials_highlight,      spr_new_record_y + sine_offset + SPR_ENTER_INITIALS_Y_OFFSET);
         move_sprite_y(spr_id_enter_initials_highlight + 1u, spr_new_record_y + sine_offset + SPR_ENTER_INITIALS_Y_OFFSET + TILE_HEIGHT_8x8);
+    }
+
+    if (entry_complete) {
+        // Exit initials entry mode
+        enter_initials_mode_is_active = false;
+        // Write updated score records to SRAM
+        cartsave_save_highscores();
+        // Hide the highlight sprite
+        hide_sprites_range(spr_id_enter_initials_highlight, spr_id_enter_initials_highlight + 1u);
     }
 }
 

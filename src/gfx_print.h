@@ -43,11 +43,14 @@ extern uint16_t print_x, print_y, print_tile_attribs;
 #define PRINT_POS(X, Y) print_x = (X); print_y  = (Y)
 #define PRINTXY(X, Y, TXT, DELAY) PRINT_POS(X,Y); print_to_tilemap(TXT, DELAY)
 #define PRINT(TXT, DELAY) print_to_tilemap(TXT, DELAY)
+#define PRINT_HEX_U16(VALUE) print_hex_u16_to_tilemap(VALUE)
+#define PRINT_HEX_U8(VALUE) print_hex_u8_to_tilemap(VALUE)
 #define SET_PRINT_TARGET(TARGET) set_bkg_tilemap_base_address(TARGET)
 
 
 void print_num_u16(uint16_t x, uint16_t y, uint16_t num, uint16_t fixed_str_length);
-void print_hex_u16(uint16_t x, uint16_t y, uint16_t num);
+void print_hex_u16_to_tilemap(uint16_t num);
+void print_hex_u8_to_tilemap(uint8_t num);
 
 void load_8x16_font_tilemap_palettes(void);
 void load_8x16_font_sprite_palettes(void);

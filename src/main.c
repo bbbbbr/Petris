@@ -14,7 +14,7 @@
 
 #include "common.h"
 
-// #include "sound.h"
+#include "sound.h"
 // #include "gbt_player.h"
 // #include "audio_common.h"
 
@@ -47,6 +47,9 @@
 
 #include "magic_code.h"
 
+#include "sfx_editor.h"
+#include "sound_test.h"
+
 
 void init (void);
 void init_interrupts(void);
@@ -75,13 +78,15 @@ void vbl_update(void) {
 }
 
 
-// TODO: Not currently being called/used, maybe (?) had trouble
-//       with the priority used by ITU1 timer that helps simulate
-//       VDP safe access timing, and bios_vsync()
-/*
 void init_sound(void) {
 
-    // Seems to rely on ITU0 timer
+    // Relies on ITU0 timer
+    // sys_setInterruptPriority(INT_PRIO_ITU0, 0xF);  // Needed for bios music driver (but stutters if other things are running
+    sys_setInterruptPriority(INT_PRIO_ITU0, IRQ_PRIORITY_13); // 13 works if global interrupt mask is lowered to 12, some stutters but only at first startup (maybe due to heavy gfx loading?)
+
+    // Other game config handles these two (with interrupt mask set to 13 instead)
+    // sys_setInterruptMask(0xE);
+    // sys_setDmaEnabled(true);
 
     // music_mute_frames = 0; // TODO
     // Setup sound hardware (takes a few frames)
@@ -90,7 +95,7 @@ void init_sound(void) {
     bios_soundVolume(SOUND_VOL_CH4,   SOUND_VOL_100);
     bios_initSoundTransmission();
 }
-*/
+
 
 // This needs to be called before any safe gated VRAM functions
 // are used, otherwise they will hang due to lack of interrupts
@@ -167,7 +172,7 @@ void init(void) {
 
     init_interrupts();
     joypad_init();
-    // init_sound();
+    init_sound();
     init_gfx_hardware();
 
     // Set the appropriate controller scanning mode and video height
@@ -180,6 +185,9 @@ void init(void) {
 int main() {
 
     init();
+
+    music_bios_driver_init();
+
     magic_code_reset();
 
     #ifdef DEBUG_SKIP_INTRO
@@ -188,6 +196,7 @@ int main() {
         intro_splash();
     #endif
 
+    static uint8_t sfx_track = 0u;
     while(1) {
         vsync();
 
@@ -195,6 +204,8 @@ int main() {
         UPDATE_KEYS();
         if (game_options.filter_diagonals == OPTION_FILTER_DIAGONALS_ON) gameplay_handle_input_diagonal_filtering();
         UPDATE_KEY_REPEAT((J_LEFT | J_RIGHT | J_DOWN));
+
+        // if (KEYS_TICKED(GAMEPAD_BTN_A)) loopy_music_test_play();
 
         switch (game_state) {
 
@@ -207,6 +218,9 @@ int main() {
             case GAME_INTRO:
                 intro_screen_handle();
                 if (KEYS_TICKED(J_ANY) == PRINTSCREEN_BUTTON_LOOPY_A) print_screen();
+                else if (KEY_TICKED(J_LEFT) && KEY_PRESSED(J_LTRIG))  game_state = SFX_EDITOR_INIT;
+                else if (KEY_TICKED(J_RIGHT) && KEY_PRESSED(J_LTRIG)) game_state = SOUND_TEST_INIT;
+
                 // Cleanup screen if changing state
                 if (game_state != GAME_INTRO) intro_screen_cleanup();
                 break;
@@ -268,6 +282,25 @@ int main() {
 
             case CREDITS_SCREEN:
                 credits_screen_handle();
+                break;
+ 
+            // Debug and development screens
+            case SFX_EDITOR_INIT:
+                sfx_editor_init();
+                game_state = SFX_EDITOR;
+                break;
+
+            case SFX_EDITOR:
+                sfx_editor_handle();
+                break;
+
+            case SOUND_TEST_INIT:
+                sound_test_init();
+                game_state = SOUND_TEST;
+                break;
+
+            case SOUND_TEST:
+                sound_test_handle();
                 break;
         }
     }

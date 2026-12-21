@@ -1,8 +1,7 @@
-// Some of this code is imported from ZGB
-
 #include <stdarg.h>
 
 #include "sound.h"
+#include "audio_common.h"
 
 // #include "gbt_player.h"
 // #include "options.h"
@@ -26,6 +25,136 @@ const uint16_t FX_ADDRESS[] = {0xFF10, 0xFF16, 0xFF1A, 0xFF20, 0xFF24};
 #define MUSIC_SEQ_ADDR_COUNT_MAX 20
 uint8_t music_decompressed[MUSIC_LEN_BYTES_MAX];
 unsigned char * music_seq_addrs[MUSIC_SEQ_ADDR_COUNT_MAX];
+
+
+
+struct soundstate_t soundState;
+
+const char loopy_test_sfx[] = {
+/*    // Single MidiData segment    
+    0x00, // Delay 0
+    0x0F, // MidiData 15 bytes
+    0xC0, 0x60,       // ProgramChange Channel=1 Instrument=60h
+    0x90, 0x38, 0x40, // NoteOn Channel=1 Note=38h Velocity=40h
+    0xC1, 0x5C,       // ProgramChange Channel=2 Instrument=5Ch
+    0x91, 0x38, 0x40, // NoteOn Channel=2 Note=38h Velocity=40h
+    0xC3, 0x50,       // ProgramChange Channel=4 Instrument=50h
+    0x93, 0x38, 0x40, // NoteOn Channel=4 Note=38h Velocity=40h
+*/
+
+0x01, // Delay 1
+0x05, // MidiData 6 bytes
+0xC1, 0x5C,       // ProgramChange Channel=2 Instrument=5Ch
+0x91, 0x3C, 0x60, // NoteOn Channel=2 Note=3Ch Velocity=40h    
+/*
+    // Single MidiData segment    
+    0x00, // Delay 0
+    0x0F, // MidiData 15 bytes
+    0xC0, 0x60,       // ProgramChange Channel=1 Instrument=60h
+    0x90, 0x38, 0x40, // NoteOn Channel=1 Note=38h Velocity=40h
+    0xC1, 0x5C,       // ProgramChange Channel=2 Instrument=5Ch
+    0x91, 0x38, 0x40, // NoteOn Channel=2 Note=38h Velocity=40h
+    0xC3, 0x50,       // ProgramChange Channel=4 Instrument=50h
+    0x93, 0x38, 0x40, // NoteOn Channel=4 Note=38h Velocity=40h
+*/
+};
+
+
+const char loopy_test_track[] = {
+// Track header:
+// - Timer rate (u16); 2,000,000 / timer rate = ticks per second.
+// - Control value (u16); Primarily sets channel volume.
+//
+// All delays are in timer ticks. 24 ticks per quarter note.
+// BPM = 60 * (ticks per second / 24).
+// Therefore timer rate = 5,000,000 / BPM    
+//
+// Header
+// TIMER RATE, 
+    0x87, 0xA2, // Timer rate = 2000000 / 0x8742 = 57.6
+                // BPM = 60 * (ticks per second / 24), so: (57.6/ 24) * 60 = 144 BPM
+                // All delays are in timer ticks. 24 ticks per quarter note.
+//  CONTROL    
+    0x08, 0xA0, // Channel 2/3 high volume, Channel 4 mid volume
+
+// MidiData segment
+    // DELAY
+        0x00,
+    // LEN
+        0x0F,
+    // MIDI DATA
+        0xC0, 0x60, 0x90, 0x38, 0x40, 0xC1, 0x5C, 0x91, 0x38, 0x40, 0xC3, 0x50, 0x93, 0x38, 0x40,
+// DELAY, LEN,  MIDI DATA
+    0x04, 0x03, 0x90, 0x38, 0x00,
+    0x07, 0x03, 0x91, 0x38, 0x00,
+    0x01, 0x06, 0x90, 0x3C, 0x40, 0x91, 0x3C, 0x40,
+    0x04, 0x03, 0x90, 0x3C, 0x00,
+    0x05, 0x03, 0x91, 0x3C, 0x00,
+    0x03, 0x06, 0x90, 0x3F, 0x40, 0x91, 0x3F, 0x40,
+    0x04, 0x03, 0x90, 0x3F, 0x00,
+    0x02, 0x03, 0x91, 0x3F, 0x00,
+    0x06, 0x06, 0x90, 0x46, 0x40, 0x91, 0x46, 0x40,
+    0x04, 0x03, 0x90, 0x46, 0x00,
+    0x04, 0x03, 0x91, 0x46, 0x00,
+    0x04, 0x0C, 0x90, 0x4B, 0x40, 0x91, 0x4B, 0x40, 0x93, 0x38, 0x00, 0x93, 0x3A, 0x40,
+    0x04, 0x03, 0x90, 0x4B, 0x00,
+    0x03, 0x03, 0x91, 0x4B, 0x00,
+    0x05, 0x06, 0x90, 0x4F, 0x40, 0x91, 0x4F, 0x40,
+    0x04, 0x03, 0x90, 0x4F, 0x00,
+    0x04, 0x03, 0x91, 0x4F, 0x00,
+    0x8D, 0x03, 0x93, 0x3A, 0x00,
+
+// TrackChange segment:
+// - Delay (u8)
+// - 0xFE
+// - Next index (u16); index in current trackList, or 0xFFFF=STOP
+
+
+// TrackLoop segment:
+// - Delay (u8)
+// - 0xFF
+
+// TrackChange or TrackLoop segment    
+    0x00,       // Delay 0
+    0xFE,       // Track Change
+    0xFF, 0xFF  // Index of next track = 0xFFFF = STOP
+};
+
+const char *const musicTrackList[] = {
+    loopy_test_track
+};
+
+const char *const sfxTrackList[] = {
+    loopy_test_sfx
+};
+
+
+// https://github.com/kasamikona/Loopy-Tools/blob/master/Documentation/Music%20track%20format.txt
+//
+// "To stop music, play a track that changes instrument on all channels and then stops.
+//  The BIOS contains a track list at 0x7F88 with a suitable track for this at index 0."
+
+
+// Seems to be running ok alongside gameplay/etc - should probably pause for printing?
+// Plays but if started too soon at startup has some skips and hiccups, maybe some skipped notes but might be ok after that?
+void music_bios_driver_init(void) {
+    biosvar_autoSoundState = &soundState;
+}
+
+void loopy_music_test_play(void) {
+    bios_playBgm(&soundState, 0x80, 0, &musicTrackList);
+}
+
+void loopy_sfx_test_play(void) {
+    bios_playSfx(&soundState, 0x80, 0, &sfxTrackList);
+}
+
+void loopy_play_sfx(uint8_t sfx_track) {
+    // bios call may crash if passed invalid data (midi segment length probably)
+    if (sfx_track < loopy_game_sfx_sz) {
+        bios_playSfx(&soundState, 0x80, sfx_track, &loopy_game_sfx_tracklist);
+    }
+}
 
 
 
