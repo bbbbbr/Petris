@@ -11,6 +11,9 @@
 
 #define SFX_CHAN  (MIDI_CH4)
 
+// Note: for a single channel multiple instrument notes can be stacked for a more complex sound (I guess the note-polyphony per channel), for example:
+// const uint8_t sfx_x[] = { MIDI_SEG_HEADER(SFX_BYTES_PER_CHAN + SFX_BYTES_NOTE_ON + SFX_BYTES_NOTE_ON + SFX_BYTES_NOTE_ON ), MIDI_INST_AND_NOTE_ON(SFX_CHAN, LOOPY_PIANO_2,   0x5Au), MIDI_NOTE_ON(SFX_CHAN, 0x54), MIDI_NOTE_ON(SFX_CHAN, 0x37), MIDI_NOTE_ON(SFX_CHAN, 0x24) };
+
 const uint8_t sfx_off[]           = { MIDI_SEG_HEADER(SFX_BYTES_PER_CHAN), MIDI_NOTE_OFF(SFX_CHAN, 0x60u) };
 const uint8_t sfx_01[]            = { MIDI_SEG_HEADER(SFX_BYTES_PER_CHAN), MIDI_INST_AND_NOTE_ON(SFX_CHAN, LOOPY_COMPUTER_GAME, 0x41u) };
 // Using pitch bend here means adding a reset to all other sfx, maybe better to not

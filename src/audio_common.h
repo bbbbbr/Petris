@@ -103,6 +103,8 @@ extern const uint8_t loopy_game_sfx_sz;
 #define PLAY_SOUND_CODE_ACTIVATED     loopy_play_sfx(SFX_CODE_ACTIVATED);
 
 // TODO: Sound: Maybe make this a music track instead, since delay method is blocking with game over animation
+// TODO: Better Game Over and Level Up sounds
+
 // #define PLAY_SOUND_GAME_OVER          PlayFx(CHANNEL_4, 30, 0x26, 0x35, 0xF2, 0xC0); \
 //                                       PlayFx(CHANNEL_1, 30, 0x4D, 0x94, 0xF2, 0xC1, 0x86); \
 //                                       delay(175); \
