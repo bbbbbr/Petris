@@ -68,7 +68,7 @@
 #define PLAYER_NUMPIECES_MAX   0xFFFF
 
 // Transition to a new palette every N levels
-#define LEVEL_CHANGE_PAL_NUM 5 // (5 alternate palettes total)
+#define LEVEL_CHANGE_PAL_AND_BORDER_INTERVAL  5 // Every 5 levels
 
 // #define PLAYER_TILES_PER_LEVEL  20 // 25
 #define PLAYER_PETS_PER_LEVEL   20 // 10
