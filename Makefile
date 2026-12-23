@@ -163,14 +163,21 @@ assets:
 	$(TOOLSDIR)/png2reducedrgb $(RES_ASSET_DIR)/popup_dialog.png         -o $(RESDIR)/popup_dialog.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_and_special_tiles.png -o $(RESDIR)/pet_and_special_tiles_out.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/font_8x8_nums_pet_colored.png -o $(RESDIR)/font_8x8_nums_pet_colored_out.c -use_metafile
-	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/game_board_border.png    -o $(RESDIR)/game_board_border_out.c -use_metafile
+	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_border_frog.png       -o $(RESDIR)/pet_border_frog_out.c -use_metafile
+	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_border_axelotl.png    -o $(RESDIR)/pet_border_axelotl_out.c -use_metafile
+	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_border_bear.png       -o $(RESDIR)/pet_border_bear_out.c -use_metafile
+	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_border_cat.png        -o $(RESDIR)/pet_border_cat_out.c -use_metafile
+	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_border_dog.png        -o $(RESDIR)/pet_border_dog_out.c -use_metafile
+	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_border_fish.png       -o $(RESDIR)/pet_border_fish_out.c -use_metafile
+	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_border_snake.png      -o $(RESDIR)/pet_border_snake_out.c -use_metafile
+# 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/pet_border_snake_dark.png -o $(RESDIR)/pet_border_snake_dark_out.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal2.png -o $(RESDIR)/intro_screen_out_pal2.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal3.png -o $(RESDIR)/intro_screen_out_pal3.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal4.png -o $(RESDIR)/intro_screen_out_pal4.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal5.png -o $(RESDIR)/intro_screen_out_pal5.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal6.png -o $(RESDIR)/intro_screen_out_pal6.c -use_metafile
-	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal7.png -o $(RESDIR)/intro_screen_out_pal7.c -use_metafile
-	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal8.png -o $(RESDIR)/intro_screen_out_pal8.c -use_metafile
+# 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal7.png -o $(RESDIR)/intro_screen_out_pal7.c -use_metafile
+# 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal8.png -o $(RESDIR)/intro_screen_out_pal8.c -use_metafile
 	$(TOOLSDIR)/png2asset      $(RES_ASSET_DIR)/intro_screen_out_pal9.png -o $(RESDIR)/intro_screen_out_pal9.c -use_metafile
 
 

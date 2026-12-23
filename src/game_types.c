@@ -21,6 +21,8 @@
 #include "fade2pal.h"
 
 #include "game_board.h"
+#include "game_board_gfx.h"
+#include "game_board_pet_borders.h"
 #include "gameplay.h"
 
 #include "player_info.h"
@@ -46,20 +48,22 @@ void game_types_handle_level_transition(void) {
 
     // Handle level transition
 
-    PLAY_SOUND_LEVEL_UP;
-
     // Minimal transition for marathon long play mode
     if (game_options.type == OPTION_GAME_TYPE_MARATHON) {
 
         // Update level indicator
         level_show();
 
+        PLAY_SOUND_LEVEL_UP;
+
         // Do a color palette fade every N levels
-        if ((player_level % LEVEL_CHANGE_PAL_NUM) == 0) {
-
+        if ((player_level % LEVEL_CHANGE_PAL_AND_BORDER_INTERVAL) == 0) {
+            if (game_options.pet_border == OPTION_PET_BORDER_LEVEL_INCREMENT) {
+                pet_border_load_next(); // Must be before fade start since it queues a palette change
+            }
             fade2pal_start_next();
+            // palette_fade_wait_completed();
         }
-
     } else {
 
         // Implied:
@@ -82,10 +86,15 @@ void game_types_handle_level_transition(void) {
         // Update level indicator before populating the board
         level_show();
 
-        // Do a color palette fade every N levels
-        if ((player_level % LEVEL_CHANGE_PAL_NUM) == 0) {
+        PLAY_SOUND_LEVEL_UP;
 
+        // Do a color palette fade and pet border change every N levels
+        if ((player_level % LEVEL_CHANGE_PAL_AND_BORDER_INTERVAL) == 0) {
+            if (game_options.pet_border == OPTION_PET_BORDER_LEVEL_INCREMENT) {
+                pet_border_load_next(); // Must be before fade start since it queues a palette change
+            }
             fade2pal_start_next();
+            // palette_fade_wait_completed();
         }
 
         // Show preview of upcoming piece so player has time to check it out
@@ -101,7 +110,6 @@ void game_types_handle_level_transition(void) {
                             MSG_LEVEL_UP_REPEAT);
 
         gameplay_prepare_board();
-
     }
 }
 

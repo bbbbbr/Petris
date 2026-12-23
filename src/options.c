@@ -37,6 +37,7 @@ void options_reset_to_defaults(void) {
     game_options.link2p        = OPTION_LINK2P_DEFAULT;
     game_options.hard_drop     = OPTION_HARD_DROP_DEFAULT;
     game_options.filter_diagonals = OPTION_FILTER_DIAGONALS_DEFAULT;
+    game_options.pet_border    = OPTION_PET_BORDER_DEFAULT;
 }
 
 

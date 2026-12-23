@@ -523,6 +523,12 @@ void set_bkg_tiles_target_screen_a_or_b(unsigned int screen_a_or_b);
  */
 void set_bkg_tiles_target_subpal(uint16_t subpal);
 
+/** Retrieve BGx layer attributes subpal that is ORed in when writing tilemap data 
+ 
+  Returns subpal in range 0-3 (PAL_0, PAL_1, PAL_2, PAL_3)
+ */
+uint16_t get_bkg_tiles_target_subpal(void);
+
 /** Delays the given number of milliseconds.
     Uses no timers or interrupts, and can be called with
     interrupts disabled

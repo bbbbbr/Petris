@@ -20,6 +20,7 @@
 #include "game_piece_data.h"
 #include "game_board.h"
 #include "game_board_gfx.h"
+#include "game_board_pet_borders.h"
 #include "gameover_message.h"
 
 #include "common.h"
@@ -34,7 +35,6 @@
 
 
 #include "intro_screen_out.h"  // For determining where to start loading font tiles
-#include "game_board_border_out.h"
 #include "pet_and_special_tiles_out.h"
 #include "font_8x8_nums_pet_colored_out.h"
 
@@ -153,20 +153,6 @@ void board_gfx_init_tiles_and_palettes(void) {
         board_gfx_fill_bg1_under_board(REL_PAL_BOARD_UNDER_BG1_1, game_board_under_white_tile_id);
 
 
-    // Game Board Border goes on BG0 with game board tiles and text
-        set_bkg_tilemap_base_address(BG0_MAP_START());
-        set_bkg_tiles_target_subpal(REL_PAL_BORDER_BG0_2);
-
-        set_fade_target_4bpp_palette(ABS_PAL_BORDER_BG0_2, game_board_border_out_PALETTE_COUNT, game_board_border_out_palettes);
-        set_bkg_4bpp_data(base_tile_id, game_board_border_out_TILE_COUNT, game_board_border_out_tiles);
-
-        set_bkg_based_tiles(GAME_BOARD_BORDER_START_X, GAME_BOARD_BORDER_START_Y,
-                            game_board_border_out_TILES_WIDTH, game_board_border_out_TILES_HEIGHT, game_board_border_out_map, base_tile_id);
-
-        base_tile_id += game_board_border_out_TILE_COUNT;
-        set_bkg_tiles_target_subpal(PAL_0);  // Revert to default palette for subsequent writes
-
-
     // Sprite and BG0 palettes for: pet tiles, shared with special pieces and pet font 8x8
         // Set palettes for pet tiles on BG0 and sprites
         set_fade_target_4bpp_palette(ABS_PAL_PETS_SPECIAL_8x8FONT_BG0_3, pet_and_special_tiles_out_PALETTE_COUNT, pet_and_special_tiles_out_palettes);
@@ -190,6 +176,12 @@ void board_gfx_init_tiles_and_palettes(void) {
         // OAM: PAL_FONT_8x16_YELLOW_OBJ_0, PAL_FONT_8x16_PINK_OBJ_1, PAL_FONT_8x16_GREY_OBJ_2
         load_8x16_font_sprite_palettes();
         base_tile_id += load_8x16_font_tiles(tile_id, tile_id - OBJ_TILEGROUP_BASE_512);
+
+    // Game Board Border goes on BG0 with game board tiles and text
+        // NOTE: This needs to be last as long as the number of tiles used in pet borders is variable, if it gets capped then things can load after it
+        pet_border_load_first(base_tile_id);
+        // set_bkg_tiles_target_subpal(PAL_0);  // Revert to default palette for subsequent writes <-- called in function above
+
 
         // // Uses High Contrast tile set if option is enabled  // TODO: OPTIONAL: High Contrast init
         // if (game_state == GAME_READY_TO_START)

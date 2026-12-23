@@ -14,8 +14,8 @@
 
 #include "fade2pal.h"
 
-#define FADE_SKY_PALS_RESET 1 // Skip past default on first pass
-#define FADE_SKY_PALS_COUNT 9
+#define FADE_SKY_PALS_NEW_GAME_NEXT 1 // Skip past default on first pass (first palette is already loaded)
+#define FADE_SKY_PALS_COUNT 7 // 9
 #define FADE_SKY_PALS_MIN   0
 #define FADE_SKY_PALS_MAX   (FADE_SKY_PALS_COUNT - 1)
 #define FADE_SKY_PALS_END_DAYTIME (FADE_SKY_PALS_MAX - 3u)  // dusky purple, dark blue, morning purple

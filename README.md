@@ -23,7 +23,8 @@ This game is a work in progress, it is not yet done!
 - The current release is an early feature preview that is playable but lacks many features and polish (music, sound effects, more game board borders, etc).
 
 ##### Credits
-* Code and assets hand-made by me (bbbbbr). No AI graphics, code, etc
+* Code and most assets hand-made by me (bbbbbr). No AI graphics, code, etc
+* Pet Borders after the frog: Ariel M. Vasquez
 * Minimal Loopy project template by [Kasamikona](https://github.com/kasamikona/loopy-homebrew-template)
 * Music: (TBD)
 * Font: BoldPixels by [YukiPixels](https://yukipixels.itch.io/boldpixels)

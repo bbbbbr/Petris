@@ -661,6 +661,11 @@ void set_bkg_tiles_target_subpal(uint16_t subpal) {
 }
 
 
+uint16_t get_bkg_tiles_target_subpal(void) {
+    return _tilemap_subpal_prop;
+}
+
+
 // TODO: rewrite in ASM, count actual cycles
 //
 // 1000 msec ÷ 59.8261 hz = 16.715 FPS
