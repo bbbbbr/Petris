@@ -17,6 +17,7 @@
 #include "game_board_gfx.h"
 
 #include "common.h"
+#include "options.h"
 
 #include "fade.h"
 #include "gfx.h"
@@ -61,27 +62,28 @@ typedef struct pet_border_t {
     const uint16_t          tiles_width;
     const uint16_t          tiles_height;
     const uint16_t        * map;
+    const uint8_t           alpha_order;
 } pet_border_t;
 
 
-#define PET_BORDER_ENTRY(name)  .palettes     = name ## _palettes,     \
-                                .tile_count   = name ## _TILE_COUNT,   \
-                                .tiles        = name ## _tiles,        \
-                                .tiles_width  = name ## _TILES_WIDTH,  \
-                                .tiles_height = name ## _TILES_HEIGHT, \
-                                .map          = name ## _map
+#define PET_BORDER_ENTRY(name, alpha_id)    .palettes     = name ## _palettes,     \
+                                            .tile_count   = name ## _TILE_COUNT,   \
+                                            .tiles        = name ## _tiles,        \
+                                            .tiles_width  = name ## _TILES_WIDTH,  \
+                                            .tiles_height = name ## _TILES_HEIGHT, \
+                                            .map          = name ## _map,          \
+                                            .alpha_order  = alpha_id
 
-
-// These are intended to line up with background palettes: fade_sky_pals[]
+// These are intended to line up with background palettes (fade_sky_pals[]) and options (option_pet_border_entries)
 const pet_border_t pet_borders[] = {
-    { PET_BORDER_ENTRY(pet_border_frog_out)       },
-    { PET_BORDER_ENTRY(pet_border_snake_out)      },
-    { PET_BORDER_ENTRY(pet_border_dog_out)        },
-    { PET_BORDER_ENTRY(pet_border_bear_out)       },
-    { PET_BORDER_ENTRY(pet_border_axelotl_out)    },
-    { PET_BORDER_ENTRY(pet_border_cat_out)        },
+    { PET_BORDER_ENTRY(pet_border_frog_out,    OPTION_PET_BORDER_FROG)    },
+    { PET_BORDER_ENTRY(pet_border_snake_out,   OPTION_PET_BORDER_SNAKE)   },
+    { PET_BORDER_ENTRY(pet_border_dog_out,     OPTION_PET_BORDER_DOG)     },
+    { PET_BORDER_ENTRY(pet_border_bear_out,    OPTION_PET_BORDER_BEAR)    },
+    { PET_BORDER_ENTRY(pet_border_axelotl_out, OPTION_PET_BORDER_AXELOTL) },
+    { PET_BORDER_ENTRY(pet_border_cat_out,     OPTION_PET_BORDER_CAT)     },
     // { PET_BORDER_ENTRY(pet_border_snake_dark_out) },
-    { PET_BORDER_ENTRY(pet_border_fish_out)       },
+    { PET_BORDER_ENTRY(pet_border_fish_out,    OPTION_PET_BORDER_FISH)    },
 };
 
 #define PET_BORDER_COUNT        (ARRAY_LEN(pet_borders))  // Should match and align with FADE_SKY_PALS_COUNT
@@ -138,8 +140,19 @@ void pet_border_load(uint8_t border_id, uint16_t load_delay, uint16_t base_tile_
 
 
 void pet_border_load_first(uint16_t base_tile_id) {
+
     pet_border_base_tile_id = base_tile_id;
     pet_border_id_current = PET_BORDER_ID_DEFAULT;
+
+    // Retrieve specific border if user set it in options
+    // (translates alpha order to level increment order)
+    if (game_options.pet_border != OPTION_PET_BORDER_LEVEL_INCREMENT) {
+        for (uint8_t id; id < PET_BORDER_COUNT; id++) {
+            if (pet_borders[id].alpha_order == game_options.pet_border) {
+                pet_border_id_current = id;
+            }
+        }
+    }
 
     pet_border_load(pet_border_id_current, PET_BORDER_LOAD_NO_TRANSITION, pet_border_base_tile_id);
 }

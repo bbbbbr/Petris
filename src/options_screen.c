@@ -79,6 +79,7 @@ enum option_menu_entries {
     OPTION_MENU_STARTGAME,
 
     // OPTION_MENU_LINK2P,
+    OPTION_MENU_PET_BORDER,
     OPTION_MENU_FILTER_DIAGONALS,
     OPTION_MENU_HARD_DROP,
     OPTION_MENU_VISUAL_HINTS,
@@ -103,6 +104,16 @@ const char * options_difficulty[OPTION_DIFFICULTY_COUNT] = {
                                        "HARD  ",
                                        "EXPERT ", // TODO: is this trailing space here a typo?
                                        "BEAST "}; // Must match : option_difficulty_entries
+
+ // Must match : option_difficulty_entries
+const char * options_pet_border[] = { "BY LEVEL",
+                                      " AXELOTL",
+                                      "    BEAR",
+                                      "     CAT",
+                                      "     DOG",
+                                      "    FISH",
+                                      "    FROG",
+                                      "   SNAKE" };
 
 // const char * options_link2p[]        = {"OFF", "ON "}; // Must match : option_link2p_entries
 const char * options_hard_drop[]        = {" ON", "OFF"}; // Must match : option_hard_drop_entries
@@ -142,11 +153,12 @@ const option_item options[] = {
         { MENU_Y(10), C_YELLOW, "   START GAME ",  OPTION_NUM_NONE,                         NULL, NULL},
         // TODO: High Score menu item here or at bottom of list
         // { MENU_Y(13), C_GREY,   "2 PLAYER VS:  ", (int8_t)ARRAY_LEN(options_link2p),        &options_link2p[0],           &game_options.link2p},
-        { MENU_Y(13), C_GREY,   "HARD DROP:    ", (int8_t)ARRAY_LEN(options_hard_drop),        &options_hard_drop[0],        &game_options.hard_drop},
-        { MENU_Y(15), C_GREY,   "DPAD: ", (int8_t)ARRAY_LEN(options_filter_diagonals), &options_filter_diagonals[0], &game_options.filter_diagonals},
-        { MENU_Y(17), C_GREY,   "VISUAL HINTS: ", (int8_t)ARRAY_LEN(options_visual_hints),     &options_visual_hints[0],     &game_options.visual_hints},
+        { MENU_Y(13), C_GREY,   "BORDER:  ",      (int8_t)ARRAY_LEN(options_pet_border),       options_pet_border,           &game_options.pet_border},
+        { MENU_Y(15), C_GREY,   "HARD DROP:    ", (int8_t)ARRAY_LEN(options_hard_drop),        &options_hard_drop[0],        &game_options.hard_drop},
+        { MENU_Y(17), C_GREY,   "DPAD: ", (int8_t)ARRAY_LEN(options_filter_diagonals), &options_filter_diagonals[0], &game_options.filter_diagonals},
+        { MENU_Y(19), C_GREY,   "VISUAL HINTS: ", (int8_t)ARRAY_LEN(options_visual_hints),     &options_visual_hints[0],     &game_options.visual_hints},
         //
-        { MENU_Y(20), C_YELLOW, "   LOAD DEFAULTS", OPTION_NUM_NONE,                             NULL, NULL},
+        { MENU_Y(22), C_YELLOW, "  LOAD DEFAULTS", OPTION_NUM_NONE,                             NULL, NULL},
     };
 
 
@@ -318,10 +330,15 @@ void options_screen_init(void) {  // TODO
 
     options_menu_index = OPTION_MENU_STARTGAME;
 
-    load_8x16_font_tilemap_palettes();
 
     // options_screen_title_draw();  // obsolete
+
+    // Draw the text first before setting the palettes, 
+    // otherwise a bit of a race condition here which causes a flash
+    // (even though seems like it shouldn't since pal set is fade prep only)
     option_draw_all_menu_items();
+
+    load_8x16_font_tilemap_palettes();
 
     // // Reveal sprite last since other screen setup/drawing is slow
     options_screen_sprites_init();

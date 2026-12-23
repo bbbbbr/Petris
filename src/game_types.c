@@ -58,7 +58,9 @@ void game_types_handle_level_transition(void) {
 
         // Do a color palette fade every N levels
         if ((player_level % LEVEL_CHANGE_PAL_AND_BORDER_INTERVAL) == 0) {
-            pet_border_load_next(); // Must be before fade start since it queues a palette change
+            if (game_options.pet_border == OPTION_PET_BORDER_LEVEL_INCREMENT) {
+                pet_border_load_next(); // Must be before fade start since it queues a palette change
+            }
             fade2pal_start_next();
             // palette_fade_wait_completed();
         }
@@ -88,7 +90,9 @@ void game_types_handle_level_transition(void) {
 
         // Do a color palette fade and pet border change every N levels
         if ((player_level % LEVEL_CHANGE_PAL_AND_BORDER_INTERVAL) == 0) {
-            pet_border_load_next(); // Must be before fade start since it queues a palette change
+            if (game_options.pet_border == OPTION_PET_BORDER_LEVEL_INCREMENT) {
+                pet_border_load_next(); // Must be before fade start since it queues a palette change
+            }
             fade2pal_start_next();
             // palette_fade_wait_completed();
         }

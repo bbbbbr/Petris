@@ -130,6 +130,25 @@ enum option_hard_drop_entries {
     OPTION_HARD_DROP_DEFAULT = OPTION_HARD_DROP_ON
 };
 
+// Must match order of pet_borders
+enum option_pet_border_entries {
+    OPTION_PET_BORDER_MIN,
+
+    OPTION_PET_BORDER_LEVEL_INCREMENT = OPTION_PET_BORDER_MIN,
+    OPTION_PET_BORDER_AXELOTL,
+    OPTION_PET_BORDER_BEAR,
+    OPTION_PET_BORDER_CAT,
+    OPTION_PET_BORDER_DOG,
+    OPTION_PET_BORDER_FISH,
+    OPTION_PET_BORDER_FROG,
+    OPTION_PET_BORDER_SNAKE,
+
+    OPTION_PET_BORDER_MAX     = OPTION_PET_BORDER_SNAKE,
+    OPTION_PET_BORDER_COUNT   = OPTION_PET_BORDER_MAX + 1,
+    OPTION_PET_BORDER_DEFAULT = OPTION_PET_BORDER_LEVEL_INCREMENT,
+};
+
+#define PET_BORDER_OPTION_TO_PET_BORDER_ID(id)  (id - 1)
 
 #define NEXT_PREV_OFF  0
 #define NEXT_PREV_ON  1
@@ -203,6 +222,7 @@ typedef struct options_rec {
     int8_t link2p;
     int8_t hard_drop;
     int8_t filter_diagonals;
+    int8_t pet_border;
     uint16_t checksum;  // Only updated when reading or writing sram
 } options_rec;
 
