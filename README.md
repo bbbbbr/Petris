@@ -20,11 +20,11 @@ https://github.com/user-attachments/assets/6481ac8c-ac21-4017-9a3e-2dc95b883dc3
 
 ##### Project Status
 This game is a work in progress, it is not yet done!
-- The current release is an early feature preview that is playable but lacks many features and polish (music, sound effects, more game board borders, etc).
+- The current state is: getting closer to a release. Music and general polish are the two main things left.
 
 ##### Credits
 * Code and most assets hand-made by me (bbbbbr). No AI graphics, code, etc
-* Pet Borders after the frog: Ariel M. Vasquez
+* Pet Borders other than the frog: Ariel M. Vasquez
 * Minimal Loopy project template by [Kasamikona](https://github.com/kasamikona/loopy-homebrew-template)
 * Music: (TBD)
 * Font: BoldPixels by [YukiPixels](https://yukipixels.itch.io/boldpixels)
@@ -34,7 +34,9 @@ The game can be downloaded at: https://bbbbbr.itch.io/petris-casio-loopy
 
 ### What to Play it on
 - Run it on the Casio Loopy hardware if you have a flash cartridge such as the [Floopy Drive](https://ko-fi.com/s/f8fc120017)
-- It is known to work on the Loopy core for MiSTer and the CLoopy emulator. Other emulators may also work, others lack support for interrupts and other features required by the game. 
+- It is known to work on the Loopy core for MiSTer and the CLoopy emulator.
+  - Note: both of the above emulators used AI in their development.
+- Other emulators may also work, others lack support for interrupts and other features required by the game.
 
 ##### Game Types
 Try out a variety gameplay modes with different incentives and strategies:
@@ -57,10 +59,11 @@ A range of difficulty levels make it suitable for all players, from relaxing to 
 ##### Other Options and features
  * Visual hinting for drop location/etc can be turned on/off
  * Saved settings and High Scores
+ * Optional blocking of diagonals on the D-Pad if enabled (cross-talk is common on the Loopy gamepad)
+ * Pet borders default to changing every 5 levels along with the color scheme, or they can be set to a specific one if you have a favorite.
  * Print game screen to the loopy sticker ("seal") printer at almost any time
- * (TBD) Choose from multiple sound tracks
- * (TBD) High Contrast mode for small and non-backlit screens
-
+  * (TBD) Choose from multiple sound tracks
+ 
 ##### Tools and Resources Used
 Documentation:
 * [Loopy Hardware Megadoc](https://docs.google.com/document/d/1pdENQW1TpfwI13OxSud_IjoWcnCqHppCCFDhUVSScKc),
