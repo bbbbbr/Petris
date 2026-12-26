@@ -330,19 +330,17 @@ void options_screen_init(void) {  // TODO
 
     options_menu_index = OPTION_MENU_STARTGAME;
 
-
-    // options_screen_title_draw();  // obsolete
-
-    // Draw the text first before setting the palettes, 
-    // otherwise a bit of a race condition here which causes a flash
-    // (even though seems like it shouldn't since pal set is fade prep only)
-    option_draw_all_menu_items();
-
     load_8x16_font_tilemap_palettes();
+
+    option_draw_all_menu_items();
 
     // // Reveal sprite last since other screen setup/drawing is slow
     options_screen_sprites_init();
     options_screen_cursor_update(0);
+
+    // vsync to let all changes commit before starting fade,
+    // fixes brief font outline glitch/bug
+    vsync();
     palette_fade_start(FADE_TO_TARGET);
 
     // // Update music status to match option menu setting
