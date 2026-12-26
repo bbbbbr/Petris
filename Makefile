@@ -3,7 +3,7 @@
 
 # Normal use: "make clean && make"
 
-VERSION=0.9.0
+VERSION=0.9.1
 PROJECTNAME = petris
 
 # Memory sizes; should use K/M suffix or decimal integer
